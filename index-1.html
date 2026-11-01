@@ -2100,6 +2100,7 @@ body.light #bioSetupCard{background:rgba(99,102,241,.06);border-color:rgba(99,10
         <div id="mdName" style="font-size:24px;font-weight:900;color:#fff;font-family:'Syne';line-height:1.1;margin-bottom:6px;"></div>
         <div id="mdDateFull" style="font-size:12px;font-weight:700;color:var(--t2);letter-spacing:.5px;margin-bottom:8px;"></div>
         <div id="mdSemTheme" onclick="closeMorningDash();goPage('semaineType')" style="display:inline-flex;align-items:center;gap:6px;background:rgba(129,140,248,.15);border:1px solid rgba(129,140,248,.35);border-radius:20px;padding:5px 12px;margin-bottom:14px;cursor:pointer;"></div>
+        <div id="mdRythPill" onclick="closeMorningDash();openRythmeReunions('reunion')" style="display:none;align-items:center;gap:6px;border-radius:20px;padding:5px 12px;margin-bottom:14px;margin-left:6px;cursor:pointer;"></div>
         <!-- Score Santé -->
         <div style="display:flex;align-items:center;gap:12px;">
           <div style="flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;">
@@ -5229,6 +5230,17 @@ body.light #bioSetupCard{background:rgba(99,102,241,.06);border-color:rgba(99,10
       <div style="flex:1;">
         <div style="font-size:13px;font-weight:900;color:#fff;font-family:'Syne';">4 Règles pour des Réunions</div>
         <div style="font-size:10px;color:rgba(255,255,255,.75);margin-top:2px;">Qui ne vident pas la pièce · à lire avant chaque réunion</div>
+      </div>
+      <div style="color:rgba(255,255,255,.7);font-size:20px;">›</div>
+    </div>
+
+    <!-- ── CARTE : RYTHME DES RÉUNIONS ── -->
+    <div onclick="openRythmeReunions('reunion')" style="background:linear-gradient(135deg,#27400f,#4d7c0f);border-radius:16px;padding:14px 16px;margin-bottom:14px;cursor:pointer;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;">
+      <div style="position:absolute;right:-6px;bottom:-8px;font-size:52px;opacity:.12;line-height:1;pointer-events:none;">🔁</div>
+      <div style="font-size:28px;">🔁</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:900;color:#fff;font-family:'Syne';">Rythme des Réunions</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.75);margin-top:2px;">6 rythmes · suivi des retards · points individuels</div>
       </div>
       <div style="color:rgba(255,255,255,.7);font-size:20px;">›</div>
     </div>
@@ -10691,6 +10703,16 @@ body.light #bioSetupCard{background:rgba(99,102,241,.06);border-color:rgba(99,10
       <div style="color:var(--t2);font-size:18px;">›</div>
     </div>
 
+    <div onclick="openRythmeReunions('excellence')" style="background:linear-gradient(135deg,#27400f,#4d7c0f);border:1px solid rgba(132,204,22,.35);border-radius:14px;padding:14px;margin-bottom:16px;cursor:pointer;display:flex;align-items:center;gap:12px;">
+      <div style="font-size:26px;">🔁</div>
+      <div style="flex:1;">
+        <div style="font-size:10px;font-weight:700;color:#a3e635;margin-bottom:2px;">VIII-11</div>
+        <div style="font-size:14px;font-weight:900;color:#fff;">Rythme des Réunions</div>
+        <div style="font-size:10px;color:var(--t2);margin-top:1px;">Synchro, tactique, 1-to-1, stratégie, séminaire, vision</div>
+      </div>
+      <div style="color:var(--t2);font-size:18px;">›</div>
+    </div>
+
     <!-- ════ IX. PLANS D'ACTION ════ -->
     <div style="display:flex;align-items:center;gap:8px;margin:4px 0 10px;">
       <div style="height:1.5px;flex:1;background:linear-gradient(90deg,rgba(167,139,250,.6),transparent);"></div>
@@ -11239,6 +11261,35 @@ body.light #bioSetupCard{background:rgba(99,102,241,.06);border-color:rgba(99,10
       <div style="font-size:12px;font-weight:900;color:var(--t1);">🧭 Diriger, c'est accepter l'inconfort</div>
       <div style="font-size:11px;color:#f87171;margin-top:4px;">pour que l'équipe, elle, avance avec confiance.</div>
     </div>
+  </div>
+</div>
+
+<!-- ══ HISTORIQUE COMPLET DES NOTES PERSONNELLES ══ -->
+<div class="pg" id="pgNotesHistorique">
+  <div class="pg-topbar">
+    <div class="pg-back" onclick="goPage('home')" style="font-size:13px;font-weight:700;color:#4ade80;cursor:pointer;">‹ Accueil</div>
+    <div style="font-size:14px;font-weight:900;color:var(--t1);font-family:'Syne';">📖 Historique des Notes</div>
+    <div style="width:34px;"></div>
+  </div>
+  <div class="scroll" style="padding:14px 16px 90px;">
+    <div id="nhCount" style="font-size:11px;color:var(--t2);text-align:center;margin-bottom:10px;"></div>
+    <div id="nhFilters" style="display:flex;gap:6px;margin-bottom:12px;"></div>
+    <div id="nhList"></div>
+  </div>
+</div>
+
+<!-- ══ RYTHME DES RÉUNIONS ══ -->
+<div class="pg" id="pgRythmeReunions">
+  <div class="pg-topbar">
+    <div class="pg-back" id="rythBackLbl" onclick="backRythme()" style="font-size:13px;font-weight:700;color:#65a30d;cursor:pointer;">‹ Réunions</div>
+    <div style="font-size:14px;font-weight:900;color:var(--t1);font-family:'Syne';">🔁 Rythme des Réunions</div>
+    <div style="width:34px;"></div>
+  </div>
+  <div class="scroll" style="padding:14px 16px 90px;">
+    <div id="rythSummary" style="margin-bottom:12px;"></div>
+    <div id="rythDays" style="margin-bottom:12px;"></div>
+    <div id="rythList"></div>
+    <div style="text-align:center;font-size:10px;color:var(--t3);margin-top:8px;line-height:1.6;">Un outil, six rythmes · touchez une carte pour voir la fiche de préparation</div>
   </div>
 </div>
 
@@ -13897,7 +13948,7 @@ function goPage(p){
     x.style.animation='none';
   });
   document.querySelectorAll('.bi').forEach(x=>x.classList.remove('on'));
-  const map={home:'pgHome',taches:'pgTaches',terrain:'pgTerrain',commercial:'pgCommercial',admin:'pgAdmin',dlc:'pgDlc',chiffres:'pgChiffres',equipe:'pgEquipe',vigilance:'pgVigilance',planning:'pgPlanning',hygiene:'pgHygiene',reunion:'pgReunion',pointage:'pgPointage',conge:'pgConge',retenus:'pgRetenus',pgAcompte:'pgAcompte',pgAvance:'pgAvance',pgAchat:'pgAchat',listepersonnel:'pgListePersonnel',avancees:'pgAvancees',excellence:'pgExcellence',pareto:'pgPareto',pdca:'pgPdca',eisenhower:'pgEisenhower',contraintes:'pgContraintes',lean:'pgLean',sixsigma:'pgSixsigma',kaizen:'pgKaizen',cinqs:'pgCinqs',crapaud:'pgCrapaud',deepwork:'pgDeepwork',methode135:'pgMethode135',timeblocking:'pgTimeblocking',documents:'pgDocuments',coswinGlpi:'pgCoswinGlpi',resume:'pgResume',archiveResume:'pgArchiveResume',archiveDetail:'pgArchiveDetail',dashboard:'pgDashboard',checklist:'pgChecklist',stats:'pgStats',messagerie:'pgMessagerie',pilotage:'pgPilotage',catalogue:'pgCatalogue',oncCatalogue:'pgOncCatalogue',prixApplication:'pgPrixApplication',vsd:'pgVsd',oncFleg:'pgOncFleg',oncPoissonnerie:'pgOncPoissonnerie',digitale:'pgDigitale',previsions:'pgPrevisions',saisonnalite:'pgSaisonnalite',saisondetail:'pgSaisonDetail',tendances:'pgTendances',optimisation:'pgOptimisation',demarque:'pgDemarque',veille:'pgVeille',auditRayon:'pgAuditRayon',objectifsKpi:'pgObjectifsKpi',ruptures:'pgRuptures',nonConformites:'pgNonConformites',compteRenduFournisseur:'pgCompteRenduFournisseur',gestionStock:'pgGestionStock',majPlano:'pgMajPlano',instancesSAV:'pgInstancesSAV',savCategorie:'pgSavCategorie',shrinkage:'pgShrinkage',locationTracking:'pgLocationTracking',fefo:'pgFefo',stockLourd:'pgStockLourd',pomodoro:'pgPomodoro',methode333:'pgMethode333',regle2min:'pgRegle2min',batching:'pgBatching',methodeABCDE:'pgMethodeABCDE',methodeMoscow:'pgMethodeMoscow',warren525:'pgWarren525',picklejar:'pgPicklejar',kanban:'pgKanban',gtd:'pgGtd',listeNonFaire:'pgListeNonFaire',regle5sec:'pgRegle5sec',visualisationConseq:'pgVisualisationConseq',partenaire:'pgPartenaire',gestiontemps:'pgGestionTemps',loistemps:'pgLoisTemps',visiteDR:'pgVisiteDR',reunionRegionale:'pgReunionRegionale',arrivageDepot:'pgArrivageDepot',collecteDechets:'pgCollecteDechets',chaineFroid:'pgChaineFroid',anomaliesQte:'pgAnomaliesQte',anomaliesPoissonnerie:'pgAnomaliesPoissonnerie',anomaliesFLEG:'pgAnomaliesFLEG',factureSteg:'pgFactureSteg',visiteAudit:'pgVisiteAudit',adminRH:'pgAdminRH',pointsRH:'pgPointsRH',noteService:'pgNoteService',sanctions:'pgSanctions',congesGlobal:'pgCongesGlobal',suiviFormations:'pgSuiviFormations',adminControle:'pgAdminControle',adminAutorites:'pgAdminAutorites',visiteAutorites:'pgVisiteAutorites',contrats:'pgContrats',demandeAvoir:'pgDemandeAvoir',scorePerf:'pgScorePerf',comparatif:'pgComparatif',equipeLive:'pgEquipeLive',decisions:'pgDecisions',tauxService:'pgTauxService',tauxSecteur:'pgTauxSecteur',offresCommerciales:'pgOffresCommerciales',calendPromo:'pgCalendPromo',ocRayon:'pgOcRayon',ocDetail:'pgOcDetail',planTg:'pgPlanTg',historique:'pgHistorique',rapportHebdo:'pgRapportHebdo',suiviBL:'pgSuiviBL',timeline:'pgTimeline',actions:'pgActions',ca:'pgCA',presences:'pgPresences',ronde:'pgRonde',j1:'pgJ1',rapport:'pgRapport',reclamations:'pgReclamations',pertesHub:'pgPertesHub',alertesCentre:'pgAlertesCentre',ticketMoyen:'pgTicketMoyen',comptage:'pgComptage',fac:'pgFAC',notesGlobales:'pgNotesGlobales',notesVocales:'pgVoiceNotes',planAction:'pgPlanAction',planActionStats:'pgPlanActionStats',sigJourn:'pgSigJourn',reglesReunion:'pgReglesReunion',merchClient:'pgMerchClient',merchClient3:'pgMerchClient3',semaineType:'pgSemaineType',leaderTruths:'pgLeaderTruths'};
+  const map={home:'pgHome',taches:'pgTaches',terrain:'pgTerrain',commercial:'pgCommercial',admin:'pgAdmin',dlc:'pgDlc',chiffres:'pgChiffres',equipe:'pgEquipe',vigilance:'pgVigilance',planning:'pgPlanning',hygiene:'pgHygiene',reunion:'pgReunion',pointage:'pgPointage',conge:'pgConge',retenus:'pgRetenus',pgAcompte:'pgAcompte',pgAvance:'pgAvance',pgAchat:'pgAchat',listepersonnel:'pgListePersonnel',avancees:'pgAvancees',excellence:'pgExcellence',pareto:'pgPareto',pdca:'pgPdca',eisenhower:'pgEisenhower',contraintes:'pgContraintes',lean:'pgLean',sixsigma:'pgSixsigma',kaizen:'pgKaizen',cinqs:'pgCinqs',crapaud:'pgCrapaud',deepwork:'pgDeepwork',methode135:'pgMethode135',timeblocking:'pgTimeblocking',documents:'pgDocuments',coswinGlpi:'pgCoswinGlpi',resume:'pgResume',archiveResume:'pgArchiveResume',archiveDetail:'pgArchiveDetail',dashboard:'pgDashboard',checklist:'pgChecklist',stats:'pgStats',messagerie:'pgMessagerie',pilotage:'pgPilotage',catalogue:'pgCatalogue',oncCatalogue:'pgOncCatalogue',prixApplication:'pgPrixApplication',vsd:'pgVsd',oncFleg:'pgOncFleg',oncPoissonnerie:'pgOncPoissonnerie',digitale:'pgDigitale',previsions:'pgPrevisions',saisonnalite:'pgSaisonnalite',saisondetail:'pgSaisonDetail',tendances:'pgTendances',optimisation:'pgOptimisation',demarque:'pgDemarque',veille:'pgVeille',auditRayon:'pgAuditRayon',objectifsKpi:'pgObjectifsKpi',ruptures:'pgRuptures',nonConformites:'pgNonConformites',compteRenduFournisseur:'pgCompteRenduFournisseur',gestionStock:'pgGestionStock',majPlano:'pgMajPlano',instancesSAV:'pgInstancesSAV',savCategorie:'pgSavCategorie',shrinkage:'pgShrinkage',locationTracking:'pgLocationTracking',fefo:'pgFefo',stockLourd:'pgStockLourd',pomodoro:'pgPomodoro',methode333:'pgMethode333',regle2min:'pgRegle2min',batching:'pgBatching',methodeABCDE:'pgMethodeABCDE',methodeMoscow:'pgMethodeMoscow',warren525:'pgWarren525',picklejar:'pgPicklejar',kanban:'pgKanban',gtd:'pgGtd',listeNonFaire:'pgListeNonFaire',regle5sec:'pgRegle5sec',visualisationConseq:'pgVisualisationConseq',partenaire:'pgPartenaire',gestiontemps:'pgGestionTemps',loistemps:'pgLoisTemps',visiteDR:'pgVisiteDR',reunionRegionale:'pgReunionRegionale',arrivageDepot:'pgArrivageDepot',collecteDechets:'pgCollecteDechets',chaineFroid:'pgChaineFroid',anomaliesQte:'pgAnomaliesQte',anomaliesPoissonnerie:'pgAnomaliesPoissonnerie',anomaliesFLEG:'pgAnomaliesFLEG',factureSteg:'pgFactureSteg',visiteAudit:'pgVisiteAudit',adminRH:'pgAdminRH',pointsRH:'pgPointsRH',noteService:'pgNoteService',sanctions:'pgSanctions',congesGlobal:'pgCongesGlobal',suiviFormations:'pgSuiviFormations',adminControle:'pgAdminControle',adminAutorites:'pgAdminAutorites',visiteAutorites:'pgVisiteAutorites',contrats:'pgContrats',demandeAvoir:'pgDemandeAvoir',scorePerf:'pgScorePerf',comparatif:'pgComparatif',equipeLive:'pgEquipeLive',decisions:'pgDecisions',tauxService:'pgTauxService',tauxSecteur:'pgTauxSecteur',offresCommerciales:'pgOffresCommerciales',calendPromo:'pgCalendPromo',ocRayon:'pgOcRayon',ocDetail:'pgOcDetail',planTg:'pgPlanTg',historique:'pgHistorique',rapportHebdo:'pgRapportHebdo',suiviBL:'pgSuiviBL',timeline:'pgTimeline',actions:'pgActions',ca:'pgCA',presences:'pgPresences',ronde:'pgRonde',j1:'pgJ1',rapport:'pgRapport',reclamations:'pgReclamations',pertesHub:'pgPertesHub',alertesCentre:'pgAlertesCentre',ticketMoyen:'pgTicketMoyen',comptage:'pgComptage',fac:'pgFAC',notesGlobales:'pgNotesGlobales',notesVocales:'pgVoiceNotes',planAction:'pgPlanAction',planActionStats:'pgPlanActionStats',sigJourn:'pgSigJourn',reglesReunion:'pgReglesReunion',merchClient:'pgMerchClient',merchClient3:'pgMerchClient3',semaineType:'pgSemaineType',leaderTruths:'pgLeaderTruths',notesHistorique:'pgNotesHistorique',rythmeReunions:'pgRythmeReunions'};
   const nav={home:'navHome',taches:'navTaches',commercial:'navTaches',admin:'navTaches',dlc:'navDlc',chiffres:'navChiffres',equipe:'navTaches',vigilance:'navTaches',planning:'navTaches',hygiene:'navTaches',reunion:'navTaches',pointage:'navTaches',conge:'navTaches',retenus:'navTaches',pgAcompte:'navTaches',pgAvance:'navTaches',pgAchat:'navTaches',listepersonnel:'navTaches',avancees:'navTaches',excellence:'navHome',pareto:'navHome',pdca:'navHome',eisenhower:'navHome',contraintes:'navHome',lean:'navHome',sixsigma:'navHome',kaizen:'navHome',cinqs:'navHome',crapaud:'navHome',deepwork:'navHome',methode135:'navHome',timeblocking:'navHome',documents:'navHome',resume:'navHome',planAction:'navHome',planActionStats:'navHome',pilotage:'navTaches',catalogue:'navTaches',previsions:'navTaches',saisonnalite:'navTaches',saisondetail:'navTaches',tendances:'navTaches',optimisation:'navTaches',demarque:'navTaches',veille:'navTaches',timeline:'navDirecteur',actions:'navDirecteur',ca:'navDirecteur',presences:'navDirecteur',ronde:'navDirecteur',j1:'navDirecteur',rapport:'navDirecteur',scorePerf:'navDirecteur',comparatif:'navDirecteur',equipeLive:'navDirecteur',decisions:'navDirecteur'};
   if(map[p]){
     var activePg=document.getElementById(map[p]);
@@ -13912,7 +13963,7 @@ function goPage(p){
   const fab=document.getElementById('fab-main')||document.querySelector('.fab-main');
   if(fab)fab.style.display=(p==='home'||p==='taches'||p==='commercial')?'block':'none';
   var bnav=document.querySelector('.bnav');
-  var equipePages=['equipe','vigilance','planning','hygiene','reunion','pointage','conge','retenus','pgAcompte','pgAvance','pgAchat','listepersonnel','avancees','optimisation','auditRayon','objectifsKpi','ruptures','nonConformites','compteRenduFournisseur','excellence','pareto','pdca','eisenhower','contraintes','lean','sixsigma','kaizen','cinqs','crapaud','deepwork','methode135','timeblocking','documents','resume','archiveResume','archiveDetail','pilotage','catalogue','oncCatalogue','prixApplication','vsd','oncFleg','oncPoissonnerie','digitale','previsions','saisonnalite','saisondetail','tendances','demarque','veille','admin','adminRH','pointsRH','noteService','sanctions','congesGlobal','suiviFormations','adminControle','adminAutorites','contrats','demandeAvoir','dashboard','checklist','stats','messagerie','gestionStock','majPlano','instancesSAV','savCategorie','shrinkage','locationTracking','fefo','stockLourd','pomodoro','methode333','regle2min','batching','methodeABCDE','methodeMoscow','warren525','picklejar','kanban','gtd','listeNonFaire','regle5sec','visualisationConseq','partenaire','gestiontemps','loistemps','visiteDR','reunionRegionale','anomaliesQte','anomaliesPoissonnerie','anomaliesFLEG','visiteAudit','visiteAutorites','tauxService','tauxSecteur','offresCommerciales','ocRayon','ocDetail','planTg','reclamations','pertesHub','alertesCentre','ticketMoyen','comptage','fac','notesGlobales','planAction','planActionStats','actions','arrivageDepot','ca','calendPromo','chaineFroid','collecteDechets','comparatif','coswinGlpi','decisions','equipeLive','factureSteg','historique','j1','presences','rapport','rapportHebdo','ronde','scorePerf','suiviBL','timeline','notesVocales','sigJourn','reglesReunion','merchClient','merchClient3','semaineType','leaderTruths'];
+  var equipePages=['equipe','vigilance','planning','hygiene','reunion','pointage','conge','retenus','pgAcompte','pgAvance','pgAchat','listepersonnel','avancees','optimisation','auditRayon','objectifsKpi','ruptures','nonConformites','compteRenduFournisseur','excellence','pareto','pdca','eisenhower','contraintes','lean','sixsigma','kaizen','cinqs','crapaud','deepwork','methode135','timeblocking','documents','resume','archiveResume','archiveDetail','pilotage','catalogue','oncCatalogue','prixApplication','vsd','oncFleg','oncPoissonnerie','digitale','previsions','saisonnalite','saisondetail','tendances','demarque','veille','admin','adminRH','pointsRH','noteService','sanctions','congesGlobal','suiviFormations','adminControle','adminAutorites','contrats','demandeAvoir','dashboard','checklist','stats','messagerie','gestionStock','majPlano','instancesSAV','savCategorie','shrinkage','locationTracking','fefo','stockLourd','pomodoro','methode333','regle2min','batching','methodeABCDE','methodeMoscow','warren525','picklejar','kanban','gtd','listeNonFaire','regle5sec','visualisationConseq','partenaire','gestiontemps','loistemps','visiteDR','reunionRegionale','anomaliesQte','anomaliesPoissonnerie','anomaliesFLEG','visiteAudit','visiteAutorites','tauxService','tauxSecteur','offresCommerciales','ocRayon','ocDetail','planTg','reclamations','pertesHub','alertesCentre','ticketMoyen','comptage','fac','notesGlobales','planAction','planActionStats','actions','arrivageDepot','ca','calendPromo','chaineFroid','collecteDechets','comparatif','coswinGlpi','decisions','equipeLive','factureSteg','historique','j1','presences','rapport','rapportHebdo','ronde','scorePerf','suiviBL','timeline','notesVocales','sigJourn','reglesReunion','merchClient','merchClient3','semaineType','leaderTruths','notesHistorique','rythmeReunions'];
   if(bnav)bnav.style.display=equipePages.includes(p)?'none':'flex';
   if(p==='home'){renderHome();updateHomeSLBadge();setTimeout(renderHomeSummary,100);}
     updateHomeAlerts();
@@ -13939,6 +13990,8 @@ function goPage(p){
   if(p==='planAction')setTimeout(function(){renderPlanActions();},80);
   if(p==='sigJourn')setTimeout(function(){renderSigJourn();},80);
   if(p==='semaineType')setTimeout(function(){renderSemaineType();},80);
+  if(p==='notesHistorique')setTimeout(function(){renderNotesHistorique();},80);
+  if(p==='rythmeReunions')setTimeout(function(){renderRythme();},80);
   if(p==='planActionStats')setTimeout(function(){renderPlanActionStats();},80);
   if(p==='excellence')setTimeout(function(){if(typeof paUpdateHomeBadge==='function')paUpdateHomeBadge();},80);
 
@@ -14689,6 +14742,22 @@ function renderMorningDash(){
   if(el('mdSemTheme')){
     var _sd=loadSemaine()[semTodayIdx()];
     el('mdSemTheme').innerHTML='<span style="font-size:13px;">'+_sd.ico+'</span><span style="font-size:11px;font-weight:800;color:#a5b4fc;">'+escHtml(_sd.theme)+'</span><span style="font-size:9px;color:var(--t3);">· Semaine Type</span>';
+  }
+  if(el('mdRythPill')){
+    try{
+      var _rs=RYTH.map(function(R){return rythStatus(R);});
+      var _rl=_rs.filter(function(s){return s.st==='late';}).length;
+      var _ro=_rs.filter(function(s){return s.st==='soon';}).length;
+      var _rt,_rc;
+      if(_rl){_rt='🔴 '+_rl+' rythme'+(_rl>1?'s':'')+' en retard';_rc='#ef4444';}
+      else if(_ro){_rt='⏰ '+_ro+' réunion'+(_ro>1?'s':'')+' à faire';_rc='#f59e0b';}
+      else if(_rs.every(function(s){return s.st==='never';})){_rt='🔁 Rythme des réunions';_rc='#94a3b8';}
+      else{_rt='✅ Rythme à jour';_rc='#22c55e';}
+      var _rp=el('mdRythPill');
+      _rp.style.display='inline-flex';
+      _rp.style.background=_rc+'22';_rp.style.border='1px solid '+_rc+'66';
+      _rp.innerHTML='<span style="font-size:11px;font-weight:800;color:'+_rc+';">'+_rt+'</span>';
+    }catch(e){}
   }
   if(el('mdTime')) el('mdTime').textContent = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
 
@@ -16408,7 +16477,7 @@ var _noteTab='success';
 function switchNoteTab(tab){_noteTab=tab;var ts=document.getElementById('noteTabSuccess');var ti=document.getElementById('noteTabImprove');var ps=document.getElementById('notePanelSuccess');var pi=document.getElementById('notePanelImprove');if(!ts)return;if(tab==='success'){ts.style.background='rgba(34,197,94,.12)';ts.style.borderColor='rgba(34,197,94,.4)';ts.style.color='#22c55e';ts.style.fontWeight='800';ti.style.background='rgba(255,255,255,.03)';ti.style.borderColor='rgba(255,255,255,.08)';ti.style.color='var(--t2)';ti.style.fontWeight='700';if(ps)ps.style.display='block';if(pi)pi.style.display='none';}else{ti.style.background='rgba(245,158,11,.12)';ti.style.borderColor='rgba(245,158,11,.4)';ti.style.color='#f59e0b';ti.style.fontWeight='800';ts.style.background='rgba(255,255,255,.03)';ts.style.borderColor='rgba(255,255,255,.08)';ts.style.color='var(--t2)';ts.style.fontWeight='700';if(pi)pi.style.display='block';if(ps)ps.style.display='none';}}
 function saveNotePerso(){var today=tstr();var notes=JSON.parse(localStorage.getItem(SK+'_notes')||'{}');if(!notes[today])notes[today]={};var s=document.getElementById('noteSuccess');var im=document.getElementById('noteImprove');if(s)notes[today].success=s.value;if(im)notes[today].improve=im.value;localStorage.setItem(SK+'_notes',JSON.stringify(notes));var lbl=document.getElementById('notesSavedLbl');if(lbl){lbl.style.display='block';clearTimeout(window._noteSaveT);window._noteSaveT=setTimeout(function(){lbl.style.display='none';},1500);}}
 function loadNotePerso(){var today=tstr();var notes=JSON.parse(localStorage.getItem(SK+'_notes')||'{}');var n=notes[today]||{};var s=document.getElementById('noteSuccess');var im=document.getElementById('noteImprove');if(s)s.value=n.success||'';if(im)im.value=n.improve||'';}
-function toggleNoteHistory(){var el=document.getElementById('noteHistory');if(!el)return;if(el.style.display!=='none'){el.style.display='none';return;}var notes=JSON.parse(localStorage.getItem(SK+'_notes')||'{}');var days=Object.keys(notes).sort().reverse().slice(0,7);var MFR=['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'];var jours=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];if(!days.length){el.innerHTML='<div style="text-align:center;padding:12px;font-size:12px;color:var(--t2);">Aucune note enregistrée</div>';el.style.display='block';return;}el.innerHTML=days.map(function(d){var n=notes[d]||{};var p=d.split('-');var dt=new Date(parseInt(p[0]),parseInt(p[1])-1,parseInt(p[2]));var label=jours[dt.getDay()]+' '+p[2]+' '+MFR[parseInt(p[1])-1];var isToday=d===tstr();return'<div style="background:var(--card);border-radius:12px;padding:12px;margin-bottom:6px;">'+'<div style="font-size:11px;font-weight:700;color:'+(isToday?'#22c55e':'var(--t2)')+';margin-bottom:6px;">'+label+(isToday?' — Aujourd\'hui':'')+'</div>'+(n.success?'<div style="margin-bottom:4px;"><span style="font-size:10px;color:#22c55e;font-weight:700;">🏆 </span><span style="font-size:12px;color:var(--t1);">'+n.success+'</span></div>':'')+(n.improve?'<div><span style="font-size:10px;color:#f59e0b;font-weight:700;">🎯 </span><span style="font-size:12px;color:var(--t1);">'+n.improve+'</span></div>':'')+'</div>';}).join('');el.style.display='block';}
+function toggleNoteHistory(){var el=document.getElementById('noteHistory');if(!el)return;if(el.style.display!=='none'){el.style.display='none';return;}var notes=JSON.parse(localStorage.getItem(SK+'_notes')||'{}');var days=Object.keys(notes).sort().reverse().slice(0,7);var MFR=['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'];var jours=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];if(!days.length){el.innerHTML='<div style="text-align:center;padding:12px;font-size:12px;color:var(--t2);">Aucune note enregistrée</div>';el.style.display='block';return;}el.innerHTML=days.map(function(d){var n=notes[d]||{};var p=d.split('-');var dt=new Date(parseInt(p[0]),parseInt(p[1])-1,parseInt(p[2]));var label=jours[dt.getDay()]+' '+p[2]+' '+MFR[parseInt(p[1])-1];var isToday=d===tstr();return'<div style="background:var(--card);border-radius:12px;padding:12px;margin-bottom:6px;">'+'<div style="font-size:11px;font-weight:700;color:'+(isToday?'#22c55e':'var(--t2)')+';margin-bottom:6px;">'+label+(isToday?' — Aujourd\'hui':'')+'</div>'+(n.success?'<div style="margin-bottom:4px;"><span style="font-size:10px;color:#22c55e;font-weight:700;">🏆 </span><span style="font-size:12px;color:var(--t1);">'+n.success+'</span></div>':'')+(n.improve?'<div><span style="font-size:10px;color:#f59e0b;font-weight:700;">🎯 </span><span style="font-size:12px;color:var(--t1);">'+n.improve+'</span></div>':'')+'</div>';}).join('')+(Object.keys(notes).length>7?'<div onclick="goPage(\'notesHistorique\')" style="text-align:center;padding:10px;font-size:11px;font-weight:800;color:#60a5fa;cursor:pointer;">Voir tout l\'historique ('+Object.keys(notes).length+' jours) ›</div>':'');el.style.display='block';}
 
 
 // ══ POINTAGE PAGE ══
@@ -16475,14 +16544,6 @@ function renderCongePage(){
       +'</div>';
   }).join('');
 }
-function delConge(i){
-  showConfirm('🗑️ Supprimer','Supprimer ce congé ?',function(){
-    var conges=JSON.parse(localStorage.getItem(SK+'_conges')||'[]');
-  conges.splice(i,1); localStorage.setItem(SK+'_conges',JSON.stringify(conges));
-  renderCongePage();
-  });
-}
-
 // ══ RETENUS LIST ══
 var RET_COLORS={acompte:{bg:'rgba(30,58,138,.2)',col:'#60a5fa',border:'rgba(59,130,246,.3)',label:'💵 Acompte'},avance:{bg:'rgba(120,53,15,.2)',col:'#fbbf24',border:'rgba(217,119,6,.3)',label:'💸 Avance'},achat:{bg:'rgba(6,78,59,.2)',col:'#34d399',border:'rgba(22,163,74,.3)',label:'🛒 Achat/mois'}};
 function renderRetenuList(type){
@@ -18443,6 +18504,7 @@ var _rSections=[];
 function loadReunions(){try{return JSON.parse(localStorage.getItem(SKR)||'[]');}catch(e){return[];}}
 function saveReunions(d){localStorage.setItem(SKR,JSON.stringify(d));}
 
+function rythTag(o){if(_reunRythme){o.rythme=_reunRythme;if(_reunEmp)o.emp=_reunEmp;}return o;}
 function setReunType(t){
   _reunType=t;
   var bB=document.getElementById('rTypeBriefing');
@@ -18464,6 +18526,9 @@ function openReunionForm(){
   if(!open){
     _reunType='briefing';setReunType('briefing');
     _reunEditId=null;_rParticipants=[];_rPoints=[];_rSections=[];
+    _reunRythme=0;_reunEmp='';
+    var _sb=document.getElementById('reunSaveBtn');if(_sb)_sb.textContent='💾 Enregistrer';
+    var _ft=document.getElementById('reunFormTitle');if(_ft)_ft.textContent='📝 Nouveau compte-rendu';
     document.getElementById('rTitre').value='';
     var now=new Date();
     document.getElementById('rDate').value=now.toISOString().slice(0,10);
@@ -18585,14 +18650,15 @@ function saveReunion(){
   var list=loadReunions();
   if(_reunEditId){
     var idx=list.findIndex(function(r){return r.id===_reunEditId;});
-    if(idx!==-1){list[idx]={id:_reunEditId,type:_reunType,titre:titre,date:date,heure:heure,participants:participants,points:points,sections:sections};}
+    if(idx!==-1){list[idx]=rythTag({id:_reunEditId,type:_reunType,titre:titre,date:date,heure:heure,participants:participants,points:points,sections:sections});}
     logAction('Réunion','edit',_reunType==='briefing'?'Briefing':'Réunion',titre);
     _reunEditId=null;
   } else {
-    list.unshift({id:uid(),type:_reunType,titre:titre,date:date,heure:heure,participants:participants,points:points,sections:sections});
+    list.unshift(rythTag({id:uid(),type:_reunType,titre:titre,date:date,heure:heure,participants:participants,points:points,sections:sections}));
     logAction('Réunion','add',_reunType==='briefing'?'Briefing':'Réunion',titre);
   }
   saveReunions(list);
+  _reunRythme=0;_reunEmp='';
   openReunionForm();
   renderReunions();
   showT('✅',_reunEditId===null?'Compte-rendu enregistré':'Compte-rendu modifié');
@@ -18614,6 +18680,7 @@ function editReunion(id){
   var r=list.find(function(x){return x.id===id;});
   if(!r)return;
   _reunEditId=id;
+  _reunRythme=r.rythme||0;_reunEmp=r.emp||'';
   _reunType=r.type||'briefing';
   setReunType(_reunType);
   var f=document.getElementById('reunionForm');
@@ -18687,8 +18754,9 @@ function renderReunions(){
       +'</div>'
       +'<div style="flex:1;min-width:0;">'
       +'<div style="font-size:14px;font-weight:900;color:var(--t1);line-height:1.3;">'+escH(r.titre)+'</div>'
-      +'<div style="font-size:11px;color:'+tc.col+';margin-top:3px;font-weight:700;">📅 '+dateStr+(r.heure?' · ⏰ '+r.heure:'')+'</div>'
+      +'<div style="font-size:11px;color:'+tc.col+';margin-top:3px;font-weight:700;">📅 '+dateStr+(r.heure?' · ⏰ '+r.heure:'')+(r.rythme?' · 🔁 '+rythName(r.rythme):'')+'</div>'
       +'</div>'
+      +'<div onclick="reunCreateTicket(\''+r.id+'\')" title="Créer un ticket (Plan d\'Action)" style="width:28px;height:28px;border-radius:8px;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.35);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:4px;">🎫</div>'
       +'<div onclick="editReunion(\''+r.id+'\')" style="width:28px;height:28px;border-radius:8px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);color:#38bdf8;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:4px;">✏️</div>'+'<div onclick="delReunion(\''+r.id+'\')" style="width:28px;height:28px;border-radius:8px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);color:#ef4444;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;">×</div>'
       +'</div>'
       +partsHtml+pointsHtml+sectionsHtml
@@ -28904,7 +28972,7 @@ function delConge(i){
     var conges=JSON.parse(localStorage.getItem(SK+'_conges')||'[]');
     conges.splice(i,1);
     localStorage.setItem(SK+'_conges',JSON.stringify(conges));
-    showAdminTab('conge');showT('🗑️','Congé supprimé');
+    renderCongePage();showT('🗑️','Congé supprimé');
   });
 }
 
@@ -29261,6 +29329,275 @@ function renderSemaineType(){
   }catch(err){
     c.innerHTML='<div style="text-align:center;padding:24px;color:#fca5a5;font-size:11px;">⚠️ Erreur d\'affichage — <span onclick="localStorage.removeItem(\''+SEM_KEY+'\');renderSemaineType();" style="text-decoration:underline;cursor:pointer;color:#a5b4fc;">réinitialiser cette page</span></div>';
   }
+}
+// ══ RYTHME DES RÉUNIONS ══
+var RYTH=[
+ {n:1,ico:'☀️',titre:'Synchro quotidienne',duree:'15 minutes',freq:1,type:'briefing',
+  objectif:"Rester alignés et lever les blocages immédiats.",
+  cles:["Que se passe-t-il aujourd'hui ?","Des blocages ?"],
+  astuce:"Restez concentrés et tenez le temps."},
+ {n:2,ico:'🗓️',titre:'Tactique hebdomadaire',duree:'45 minutes',freq:7,type:'reunion',
+  objectif:"Planifier le travail et résoudre les défis à court terme.",
+  cles:["Priorités","Avancement","Ajustements"],
+  astuce:"Venez préparé avec vos mises à jour et vos demandes."},
+ {n:3,ico:'🤝',titre:'Point individuel bimensuel',duree:'30 minutes',freq:14,type:'reunion',
+  objectif:"Investir dans les personnes et bâtir la confiance.",
+  cles:["La personne","L'avancement","Les défis","La progression"],
+  astuce:"Écoutez plus que vous ne parlez. Assurez le suivi."},
+ {n:4,ico:'🎯',titre:'Stratégie mensuelle',duree:'60 minutes',freq:30,type:'reunion',
+  objectif:"Prendre du recul et s'aligner sur la stratégie et la direction.",
+  cles:["Objectifs","Indicateurs","Risques","Opportunités"],
+  astuce:"Appuyez-vous sur les données. Prenez des décisions, pas seulement des mises à jour."},
+ {n:5,ico:'⛰️',titre:'Séminaire trimestriel',duree:'1 jour',freq:91,type:'reunion',
+  objectif:"Prendre du recul, se réaligner et relever le niveau.",
+  cles:["Grands paris","Santé de l'équipe","Processus et résultats"],
+  astuce:"Sortez du bureau. Supprimez les distractions. Voyez grand."},
+ {n:6,ico:'👁️',titre:'Vision annuelle',duree:'1-2 jours',freq:365,type:'reunion',
+  objectif:"Fixer la vision et tracer l'avenir.",
+  cles:["Raison d'être","Vision à 3-5 ans","Impact à long terme"],
+  astuce:"Inspirez l'équipe. Reliez le travail au pourquoi."}
+];
+var RYTH_SHADES=['#65a30d','#4d7c0f','#3f6212','#365314','#2f4a12','#27400f'];
+var RYTH_CFG_KEY=SK+'_ryth_cfg';
+var _rythOpen=null,_rythBack='reunion';
+var _reunRythme=0,_reunEmp='';
+function rythCfg(){
+  var c={days:[1,2,3,4,6,0]};
+  try{var s=JSON.parse(localStorage.getItem(RYTH_CFG_KEY)||'null');if(s&&s.days)c=s;}catch(e){}
+  return c;
+}
+function rythSetDay(d){
+  var c=rythCfg();var i=c.days.indexOf(d);
+  if(i>-1)c.days.splice(i,1);else c.days.push(d);
+  try{localStorage.setItem(RYTH_CFG_KEY,JSON.stringify(c));}catch(e){}
+  renderRythme();
+}
+function rythFmt(dt){return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}
+function rythAdd(d,n){var x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return rythFmt(x);}
+function rythDiff(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000);}
+function rythLbl(d){
+  if(!d)return '—';
+  var td=tstr();
+  if(d===td)return "aujourd'hui";
+  if(d===rythAdd(td,1))return 'demain';
+  var JR=['dim','lun','mar','mer','jeu','ven','sam'];
+  var p=d.split('-');
+  return JR[new Date(d+'T12:00:00').getDay()]+' '+p[2]+'/'+p[1];
+}
+function rythName(n){var R=RYTH.filter(function(x){return x.n===n;})[0];return R?R.titre:'';}
+function rythLast(n){
+  var l=loadReunions().filter(function(r){return r.date&&(r.rythme===n||(n===1&&!r.rythme&&r.type==='briefing'));}).map(function(r){return r.date;}).sort();
+  return l.length?l[l.length-1]:null;
+}
+function rythEmpLast(empId){
+  var l=loadReunions().filter(function(r){return r.date&&r.rythme===3&&r.emp===empId;}).map(function(r){return r.date;}).sort();
+  return l.length?l[l.length-1]:null;
+}
+function rythStatus(R){
+  var td=tstr();
+  if(R.n===3){
+    var emps=paLoadEmps(),late=0,soon=0,ok=0,never=0,lastAll=null;
+    emps.forEach(function(e){
+      var l=rythEmpLast(e.id);
+      if(l&&(!lastAll||l>lastAll))lastAll=l;
+      if(!l){never++;return;}
+      var left=rythDiff(td,rythAdd(l,R.freq));
+      if(left<0)late++;else if(left<=2)soon++;else ok++;
+    });
+    var st3=!emps.length?'never':(late?'late':((soon||never)?(never===emps.length?'never':'soon'):'ok'));
+    return {st:st3,last:lastAll,next:null,late:late,soon:soon,ok:ok,never:never,total:emps.length};
+  }
+  var last=rythLast(R.n);
+  if(R.n===1){
+    var days=rythCfg().days;
+    var isExp=function(d){return days.indexOf(new Date(d+'T12:00:00').getDay())>-1;};
+    if(!days.length)return {st:'never',last:last,next:null,overdue:0,todayDue:false};
+    var start=last||rythAdd(td,-14),overdue=0;
+    for(var d=rythAdd(start,1);d<td;d=rythAdd(d,1)){if(isExp(d))overdue++;}
+    var todayDue=isExp(td)&&(!last||last<td);
+    var nx=todayDue?td:rythAdd(td,1);
+    for(var k=0;k<8&&!isExp(nx);k++)nx=rythAdd(nx,1);
+    var sc=overdue+(todayDue?1:0);
+    var st1=!last?'never':(sc===0?'ok':(sc===1?'soon':'late'));
+    return {st:st1,last:last,next:nx,overdue:overdue,todayDue:todayDue};
+  }
+  if(!last)return {st:'never',last:null,next:null};
+  var next=rythAdd(last,R.freq);
+  var leftN=rythDiff(td,next);
+  var soonN=Math.max(1,Math.round(R.freq*0.15));
+  return {st:leftN<0?'late':(leftN<=soonN?'soon':'ok'),last:last,next:next,left:leftN};
+}
+var RYTH_ST={ok:'#22c55e',soon:'#f59e0b',late:'#ef4444',never:'#94a3b8'};
+function rythLabel(R,s){
+  if(s.st==='never')return '⚪ À démarrer';
+  if(R.n===1){
+    if(s.st==='ok')return '✅ À jour';
+    if(s.st==='soon')return (s.todayDue&&!s.overdue)?"⏰ À faire aujourd'hui":'⏰ 1 manquée';
+    return '🔴 '+(s.overdue+(s.todayDue?1:0))+' manquées';
+  }
+  if(R.n===3){
+    if(s.st==='late')return '🔴 '+s.late+' en retard';
+    if(s.st==='soon')return '⏰ '+(s.soon+s.never)+' bientôt';
+    return '✅ Tous à jour';
+  }
+  if(s.st==='ok')return '✅ À jour';
+  if(s.st==='soon')return '⏰ Bientôt';
+  return '🔴 En retard ('+Math.abs(s.left)+' j)';
+}
+function openRythmeReunions(from){
+  _rythBack=from||'reunion';
+  var l=document.getElementById('rythBackLbl');
+  if(l)l.textContent=(from==='excellence')?'‹ Excellence':'‹ Réunions';
+  goPage('rythmeReunions');
+}
+function backRythme(){goPage(_rythBack||'reunion');}
+function rythToggle(n){_rythOpen=(_rythOpen===n)?null:n;renderRythme();}
+function renderRythme(){
+  var list=document.getElementById('rythList');if(!list)return;
+  try{
+    var stats=RYTH.map(function(R){return {R:R,s:rythStatus(R)};});
+    var late=stats.filter(function(x){return x.s.st==='late';}).length;
+    var soon=stats.filter(function(x){return x.s.st==='soon';}).length;
+    var sm=document.getElementById('rythSummary');
+    if(sm){
+      var txt,col;
+      if(late){txt='🔴 '+late+' rythme'+(late>1?'s':'')+' en retard'+(soon?' · ⏰ '+soon+' à faire':'');col='#ef4444';}
+      else if(soon){txt='⏰ '+soon+' rythme'+(soon>1?'s':'')+' à faire bientôt';col='#f59e0b';}
+      else if(stats.every(function(x){return x.s.st==='never';})){txt='⚪ Aucun rythme démarré — touchez une carte pour commencer';col='#94a3b8';}
+      else{txt='✅ Tous les rythmes sont à jour';col='#22c55e';}
+      sm.innerHTML='<div style="background:var(--card);border:1px solid '+col+'55;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:800;color:'+col+';text-align:center;">'+txt+'</div>';
+    }
+    var dv=document.getElementById('rythDays');
+    if(dv){
+      var cfg=rythCfg(),JRS=[['Lun',1],['Mar',2],['Mer',3],['Jeu',4],['Ven',5],['Sam',6],['Dim',0]];
+      dv.innerHTML='<div style="font-size:10px;font-weight:800;color:var(--t2);margin-bottom:6px;">☀️ Jours de la Synchro quotidienne</div>'
+        +'<div style="display:flex;gap:5px;">'+JRS.map(function(j){
+          var on=cfg.days.indexOf(j[1])>-1;
+          return '<div onclick="rythSetDay('+j[1]+')" style="flex:1;text-align:center;padding:7px 0;border-radius:9px;font-size:10px;font-weight:800;cursor:pointer;border:1.5px solid '+(on?'#65a30d':'rgba(255,255,255,.12)')+';background:'+(on?'rgba(132,204,22,.15)':'transparent')+';color:'+(on?'#65a30d':'var(--t3)')+';">'+j[0]+'</div>';
+        }).join('')+'</div>';
+    }
+    var td=tstr();
+    list.innerHTML=stats.map(function(x){
+      var R=x.R,s=x.s,col=RYTH_ST[s.st],open=_rythOpen===R.n;
+      var info;
+      if(R.n===3)info=s.total?(s.total-s.late-s.never)+'/'+s.total+' suivis':'ajoutez des employés';
+      else info='Dernière : '+rythLbl(s.last)+(s.next?' · Prochaine : '+rythLbl(s.next):'');
+      var h='<div style="background:var(--card);border:1px solid '+(open?'#65a30d':'rgba(255,255,255,.08)')+';border-radius:14px;margin-bottom:8px;overflow:hidden;">'
+        +'<div onclick="rythToggle('+R.n+')" style="display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer;">'
+        +'<div style="width:38px;height:38px;border-radius:11px;background:'+RYTH_SHADES[R.n-1]+';display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">'+R.ico+'</div>'
+        +'<div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:900;color:var(--t1);">'+R.n+' · '+R.titre+'</div>'
+        +'<div style="font-size:10px;color:var(--t2);margin-top:2px;">⏱ '+R.duree+' · '+info+'</div></div>'
+        +'<span style="font-size:9px;font-weight:800;color:'+col+';background:'+col+'22;padding:3px 8px;border-radius:8px;white-space:nowrap;">'+rythLabel(R,s)+'</span>'
+        +'</div>';
+      if(open){
+        h+='<div style="padding:0 12px 12px;border-top:1px solid rgba(255,255,255,.06);">'
+          +'<div style="font-size:9px;font-weight:900;color:#65a30d;letter-spacing:.5px;margin:10px 0 3px;">OBJECTIF</div>'
+          +'<div style="font-size:11px;color:var(--t1);line-height:1.5;">'+R.objectif+'</div>'
+          +'<div style="font-size:9px;font-weight:900;color:#65a30d;letter-spacing:.5px;margin:10px 0 4px;">POINTS CLÉS</div>'
+          +'<div style="display:flex;flex-wrap:wrap;gap:5px;">'+R.cles.map(function(k){return '<span style="font-size:10px;color:var(--t1);background:rgba(132,204,22,.12);border-radius:8px;padding:3px 8px;">'+k+'</span>';}).join('')+'</div>'
+          +'<div style="font-size:9px;font-weight:900;color:#65a30d;letter-spacing:.5px;margin:10px 0 3px;">ASTUCE PRO</div>'
+          +'<div style="font-size:11px;color:var(--t2);line-height:1.5;font-style:italic;">'+R.astuce+'</div>';
+        if(R.n===3){
+          var emps=paLoadEmps();
+          if(!emps.length){
+            h+='<div style="margin-top:12px;font-size:11px;color:var(--t2);text-align:center;">Ajoutez d\'abord vos employés dans <b>Présences</b>.</div>';
+          }else{
+            h+='<div style="font-size:9px;font-weight:900;color:#65a30d;letter-spacing:.5px;margin:12px 0 6px;">SUIVI PAR PERSONNE</div>';
+            emps.map(function(e){var l=rythEmpLast(e.id);var left=l?rythDiff(td,rythAdd(l,R.freq)):-999;return {e:e,l:l,left:left};})
+              .sort(function(a,b){return a.left-b.left;})
+              .forEach(function(o){
+                var c2=!o.l?RYTH_ST.never:(o.left<0?RYTH_ST.late:(o.left<=2?RYTH_ST.soon:RYTH_ST.ok));
+                var t2=!o.l?'jamais':(o.left<0?'en retard ('+Math.abs(o.left)+' j)':'dans '+o.left+' j');
+                h+='<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.05);">'
+                  +'<div style="width:8px;height:8px;border-radius:50%;background:'+c2+';flex-shrink:0;"></div>'
+                  +'<div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:700;color:var(--t1);">'+escHtml(o.e.name)+'</div>'
+                  +'<div style="font-size:10px;color:var(--t2);">'+(o.l?'Dernier : '+rythLbl(o.l)+' · ':'')+t2+'</div></div>'
+                  +'<button onclick="rythStart(3,\''+o.e.id+'\')" style="background:#4d7c0f;border:none;color:#fff;font-size:11px;font-weight:800;padding:6px 12px;border-radius:9px;cursor:pointer;">▶ Démarrer</button>'
+                  +'</div>';
+              });
+          }
+        }else{
+          h+='<button onclick="rythStart('+R.n+')" style="width:100%;margin-top:12px;background:#4d7c0f;border:none;color:#fff;font-size:13px;font-weight:800;padding:11px;border-radius:12px;cursor:pointer;">▶ Démarrer cette réunion</button>';
+        }
+        h+='</div>';
+      }
+      return h+'</div>';
+    }).join('');
+  }catch(err){
+    list.innerHTML='<div style="text-align:center;padding:24px;color:#fca5a5;font-size:11px;">⚠️ Erreur d\'affichage du rythme des réunions</div>';
+  }
+}
+function rythStart(n,empId){
+  var R=RYTH.filter(function(x){return x.n===n;})[0];if(!R)return;
+  var emp=null;
+  if(empId){emp=paLoadEmps().filter(function(e){return e.id===empId;})[0]||null;}
+  goPage('reunion');
+  setTimeout(function(){
+    var f=document.getElementById('reunionForm');if(!f)return;
+    f.style.display='none';
+    openReunionForm();
+    _reunRythme=n;_reunEmp=empId||'';
+    _reunType=R.type;setReunType(R.type);
+    var ti=document.getElementById('rTitre');
+    if(ti)ti.value=R.titre+(emp?' — '+emp.name:'');
+    _rPoints=R.cles.map(function(t){return {id:uid(),titre:t,detail:'',expanded:false};});
+    if(emp)_rParticipants=[{id:uid(),nom:emp.name,matricule:'',poste:emp.poste||''}];
+    renderRParticipants();renderRPoints();
+    showT(R.ico,R.titre+' · '+R.duree);
+  },200);
+}
+function reunCreateTicket(id){
+  var r=loadReunions().filter(function(x){return x.id===id;})[0];
+  if(!r){showT('⚠️','Réunion introuvable');return;}
+  _paIncomingOrigine='🤝 '+r.titre+' — '+_auDateFmt(r.date);
+  _paIncomingDate=r.date||tstr();
+  goPage('planAction');
+  setTimeout(function(){
+    var f=document.getElementById('paForm');
+    if(f&&f.style.display==='none'){paToggleForm();}
+    else if(f){
+      var b=document.getElementById('paOrigineBanner'),bt=document.getElementById('paOrigineText');
+      if(b&&bt){bt.textContent=_paIncomingOrigine;b.style.display='flex';}
+      var pd=document.getElementById('paProbDate');if(pd)pd.value=_paIncomingDate;
+    }
+    showT('🎫','Ticket lié à la réunion du '+_auDateFmt(r.date));
+  },250);
+}
+var _nhFilter='all';
+function nhSetFilter(f){_nhFilter=f;renderNotesHistorique();}
+function renderNotesHistorique(){
+  var c=document.getElementById('nhList');if(!c)return;
+  var notes={};try{notes=JSON.parse(localStorage.getItem(SK+'_notes')||'{}');}catch(e){}
+  var has=function(v){return v&&String(v).trim();};
+  var all=Object.keys(notes).filter(function(d){var n=notes[d]||{};return has(n.success)||has(n.improve);}).sort().reverse();
+  var cnt=document.getElementById('nhCount');
+  if(cnt)cnt.textContent=all.length+' jour'+(all.length>1?'s':'')+' avec notes';
+  var fl=document.getElementById('nhFilters');
+  if(fl){
+    var defs=[['all','Tout','#60a5fa'],['success','🏆 Succès','#22c55e'],['improve','🎯 À améliorer','#f59e0b']];
+    fl.innerHTML=defs.map(function(d){
+      var on=_nhFilter===d[0];
+      return '<button onclick="nhSetFilter(\''+d[0]+'\')" style="flex:1;padding:8px 4px;border-radius:10px;font-size:11px;font-weight:'+(on?'800':'700')+';cursor:pointer;border:1.5px solid '+(on?d[2]:'rgba(255,255,255,.12)')+';background:'+(on?'rgba(255,255,255,.08)':'transparent')+';color:'+(on?d[2]:'var(--t2)')+';">'+d[1]+'</button>';
+    }).join('');
+  }
+  var days=all.filter(function(d){var n=notes[d]||{};return _nhFilter==='all'||(_nhFilter==='success'&&has(n.success))||(_nhFilter==='improve'&&has(n.improve));});
+  if(!days.length){c.innerHTML='<div style="text-align:center;padding:40px 20px;color:var(--t2);font-size:12px;">Aucune note à afficher</div>';return;}
+  var MFR=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  var JR=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+  var html='',lastM='';
+  days.forEach(function(d){
+    var n=notes[d]||{};var p=d.split('-');
+    var dt=new Date(parseInt(p[0]),parseInt(p[1])-1,parseInt(p[2]));
+    var mk=p[0]+'-'+p[1];
+    if(mk!==lastM){html+='<div style="font-size:10px;font-weight:900;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin:14px 2px 6px;">'+MFR[parseInt(p[1])-1]+' '+p[0]+'</div>';lastM=mk;}
+    var isT=d===tstr();
+    html+='<div style="background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;margin-bottom:6px;">'
+      +'<div style="font-size:11px;font-weight:800;color:'+(isT?'#22c55e':'var(--t2)')+';margin-bottom:6px;">'+JR[dt.getDay()]+' '+p[2]+'/'+p[1]+(isT?' — Aujourd\'hui':'')+'</div>'
+      +((_nhFilter!=='improve'&&has(n.success))?'<div style="margin-bottom:5px;font-size:12px;color:var(--t1);line-height:1.5;white-space:pre-wrap;"><span style="font-size:10px;color:#22c55e;font-weight:800;">🏆 </span>'+escHtml(n.success)+'</div>':'')
+      +((_nhFilter!=='success'&&has(n.improve))?'<div style="font-size:12px;color:var(--t1);line-height:1.5;white-space:pre-wrap;"><span style="font-size:10px;color:#f59e0b;font-weight:800;">🎯 </span>'+escHtml(n.improve)+'</div>':'')
+      +'</div>';
+  });
+  c.innerHTML=html;
 }
 function openSemEdit(i){
   _semEditIdx=i;
@@ -32039,6 +32376,8 @@ var _GS=[
   {ico:'👁️',bg:'#5b21b6',n:'Merchandising Côté Client',d:'Pourquoi le client ne lit pas le rayon, il scanne',p:'merchClient',t:'merchandising client scan lecture rayon regard contraste hierarchie visuelle coaching'},
   {ico:'📆',bg:'#4338ca',n:'Ma Semaine Type',d:'Cadrer, Piloter, Coacher, Vendre — 7 jours éditables',p:'semaineType',t:'semaine type manager cadrer piloter coacher anticiper securiser vendre mesurer lundi mardi'},
   {ico:'🧭',bg:'#1c1917',n:'10 Vérités Brutales du Leader',d:'Solitude, échec, feedback, repos — leadership sans filtre',p:'leaderTruths',t:'leadership verite brutale leader solitaire echec feedback conflit repos exemple'},
+  {ico:'📖',bg:'#14532d',n:'Historique des Notes',d:'Toutes tes notes personnelles : succès et points à améliorer',p:'notesHistorique',t:'historique notes personnelle succes ameliorer rappel journal pense bete'},
+  {ico:'🔁',bg:'#3f6212',n:'Rythme des Réunions',d:'6 rythmes : synchro, tactique, 1-to-1, stratégie, séminaire, vision',p:'rythmeReunions',t:'rythme reunion synchro quotidienne tactique hebdomadaire point individuel bimensuel strategie mensuelle seminaire trimestriel vision annuelle 1to1 cadence'},
 ];
 function _gn(s){return(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 function _gh(str,q){if(!q)return str;var ns=_gn(str),nq=_gn(q),i=ns.indexOf(nq);if(i<0)return str;return str.slice(0,i)+'<mark style="background:rgba(59,130,246,.35);color:#93c5fd;border-radius:3px;padding:0 2px;">'+str.slice(i,i+nq.length)+'</mark>'+str.slice(i+nq.length);}
@@ -37500,13 +37839,6 @@ function acMarkDone(id){
   showT('✅','Action terminée !');
 }
 
-function openDirecteurModal(){
-  document.getElementById('directeurModal').classList.add('on');
-}
-function closeDirecteurModal(){
-  document.getElementById('directeurModal').classList.remove('on');
-}
-
 // ══════════════════════════════════════════════════════
 // PRÉSENCES & ABSENCES
 // ══════════════════════════════════════════════════════
@@ -40645,10 +40977,10 @@ function dsBoardTab(period, btn) {
   _dsBoardPeriod = period;
   document.querySelectorAll('.ds-tab').forEach(function(b){ b.classList.remove('on'); });
   if(btn) btn.classList.add('on');
-  renderDashboard();
+  renderDsBoard();
 }
 
-function renderDashboard() {
+function renderDsBoard() {
   var el = document.getElementById('dsBoardContent');
   if(!el) return;
 
@@ -41072,7 +41404,7 @@ window.addEventListener('load', function(){
       goPage = function(page) {
         _gp(page);
         if(page === 'stats') {
-          setTimeout(function(){ renderDashboard(); }, 100);
+          setTimeout(function(){ renderDsBoard(); }, 100);
         }
         if(page === 'taches' || page === 'terrain') {
           setTimeout(function(){ applyTachesFilters(); }, 200);
@@ -41086,7 +41418,7 @@ window.addEventListener('load', function(){
 if(typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', function(){
     setTimeout(function(){
-      if(document.getElementById('dsBoardContent')) renderDashboard();
+      if(document.getElementById('dsBoardContent')) renderDsBoard();
     }, 600);
   });
 }
@@ -41337,18 +41669,25 @@ var VN_CATS = {
   autre:    {label:'Autre',                ico:'📌', color:'#94a3b8', page:null}
 };
 var _vnRecognition=null, _vnListening=false, _vnPendingText='', _vnPendingCat='autre', _vnFinalAccum='', _vnPhotoPending=[];
-function vnDedupeTranscript(str){
-  if(!str) return str;
-  var words = str.split(/\s+/);
-  var out = [];
-  for(var i=0;i<words.length;i++){
-    var w = words[i];
-    var wNorm = w.toLowerCase().replace(/[.,!?;:'’]/g,'');
-    var prevNorm = out.length ? out[out.length-1].toLowerCase().replace(/[.,!?;:'’]/g,'') : null;
-    if(wNorm && wNorm === prevNorm) continue;
-    out.push(w);
+// Fusionne un nouveau segment "final" avec le texte déjà accumulé, en supprimant le chevauchement
+// que le moteur de reconnaissance vocale répète souvent juste après un redémarrage (onend→start).
+// Contrairement à un dédoublonnage mot-à-mot, ceci ne touche jamais une répétition volontaire
+// dite par l'utilisateur (ex: "très très important", "oui oui") puisqu'on ne compare que la
+// frontière entre l'ancien texte et le nouveau segment, jamais l'intérieur du texte déjà validé.
+function vnMergeFinal(acc, newText){
+  newText = (newText||'').trim();
+  if(!newText) return acc;
+  if(!acc) return newText + ' ';
+  var norm = function(w){ return w.toLowerCase().replace(/[.,!?;:'’]/g,''); };
+  var accWords = acc.trim().split(/\s+/);
+  var newWords = newText.split(/\s+/);
+  var maxOverlap = Math.min(6, accWords.length, newWords.length);
+  for(var n=maxOverlap; n>0; n--){
+    var tail = accWords.slice(accWords.length-n).map(norm).join(' ');
+    var head = newWords.slice(0,n).map(norm).join(' ');
+    if(tail && tail===head){ newWords = newWords.slice(n); break; }
   }
-  return out.join(' ');
+  return acc + newWords.join(' ') + (newWords.length?' ':'');
 }
 
 function vnLoad(){ try{ return JSON.parse(localStorage.getItem(SK_VN))||[]; }catch(e){ return []; } }
@@ -41409,9 +41748,9 @@ function vnToggleMic(){
         if(ev.results[i].isFinal) fin += ev.results[i][0].transcript + ' ';
         else interim += ev.results[i][0].transcript + ' ';
       }
-      if(fin) _vnFinalAccum += fin;
+      if(fin) _vnFinalAccum = vnMergeFinal(_vnFinalAccum, fin);
       var tb=document.getElementById('vnTranscriptBox');
-      if(tb) tb.value = vnDedupeTranscript((_vnFinalAccum + interim).trim());
+      if(tb) tb.value = (_vnFinalAccum + interim).trim();
     };
     _vnRecognition.onerror = function(ev){
       if(st) st.textContent = '⚠️ Erreur micro : ' + ev.error;
