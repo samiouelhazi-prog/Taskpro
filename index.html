@@ -957,6 +957,10 @@ body.light #kpiObjectifsModal [style*="color:#f8faff"]{color:#0d1117!important;}
 body.light #pmov [style*="color:#f8faff"]{color:#0d1117!important;}
 body.light #pmov input[style*="color:#f8faff"]{color:#f8faff!important;}
 
+/* Mode sombre : titres/liens de barre de page en bleu marine (#1e3a8a) illisibles sur fond sombre */
+body:not(.light) .pg-topbar [style*="color:#1e3a8a"],
+body:not(.light) .pg-topbar[style*="color:#1e3a8a"]{color:#93c5fd!important;}
+
 /* ══ PROFIL — LIGHT MODE ══ */
 body.light #hname{color:#0d1117!important;}
 body.light #tbDate{color:#374151!important;}
@@ -2101,6 +2105,7 @@ body.light #bioSetupCard{background:rgba(99,102,241,.06);border-color:rgba(99,10
         <div id="mdDateFull" style="font-size:12px;font-weight:700;color:var(--t2);letter-spacing:.5px;margin-bottom:8px;"></div>
         <div id="mdSemTheme" onclick="closeMorningDash();goPage('semaineType')" style="display:inline-flex;align-items:center;gap:6px;background:rgba(129,140,248,.15);border:1px solid rgba(129,140,248,.35);border-radius:20px;padding:5px 12px;margin-bottom:14px;cursor:pointer;"></div>
         <div id="mdRythPill" onclick="closeMorningDash();openRythmeReunions('reunion')" style="display:none;align-items:center;gap:6px;border-radius:20px;padding:5px 12px;margin-bottom:14px;margin-left:6px;cursor:pointer;"></div>
+        <div id="mdEchPill" onclick="closeMorningDash();goPage('echeancier')" style="display:none;align-items:center;gap:6px;border-radius:20px;padding:5px 12px;margin-bottom:14px;margin-left:6px;cursor:pointer;"></div>
         <!-- Score Santé -->
         <div style="display:flex;align-items:center;gap:12px;">
           <div style="flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;">
@@ -3360,6 +3365,15 @@ body.light #bioSetupCard{background:rgba(99,102,241,.06);border-color:rgba(99,10
       <div style="color:var(--t2);font-size:22px;">›</div>
     </div>
 
+    <div onclick="openKpiRH('adminRH')" style="background:linear-gradient(135deg,#0f3b44,#0e7490);border:1px solid rgba(34,211,238,.35);border-radius:18px;padding:18px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:14px;">
+      <div style="font-size:34px;">📊</div>
+      <div style="flex:1;">
+        <div style="font-size:16px;font-weight:900;color:#fff;font-family:'Syne';">Absentéisme & Retards</div>
+        <div style="font-size:11px;color:var(--t2);margin-top:2px;">Taux par mois · par employé · tendance</div>
+      </div>
+      <div style="color:var(--t2);font-size:22px;">›</div>
+    </div>
+
     <div style="font-size:9px;font-weight:900;letter-spacing:2px;color:var(--t2);text-transform:uppercase;margin-bottom:10px;margin-top:6px;padding-left:4px;">PAIE & AVANTAGES</div>
 
     <div onclick="goPage('conge')" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:18px;padding:18px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:14px;">
@@ -4025,6 +4039,19 @@ body.light #bioSetupCard{background:rgba(99,102,241,.06);border-color:rgba(99,10
       <div style="color:var(--t2);font-size:22px;">›</div>
     </div>
 
+    <div style="font-size:9px;font-weight:900;letter-spacing:2px;color:var(--t2);text-transform:uppercase;margin:14px 0 10px;padding-left:4px;">ÉCHÉANCES & RENOUVELLEMENTS</div>
+
+    <div onclick="goPage('echeancier')" style="background:linear-gradient(135deg,#1c0a02,#7c2d12);border:1px solid rgba(251,146,60,.45);border-radius:18px;padding:18px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;">
+      <div style="position:absolute;right:-8px;bottom:-8px;font-size:62px;opacity:.08;line-height:1;">📑</div>
+      <div style="font-size:34px;">📑</div>
+      <div style="flex:1;">
+        <div style="font-size:16px;font-weight:900;color:#fff;font-family:'Syne';">Échéancier Réglementaire</div>
+        <div style="font-size:11px;color:var(--t2);margin-top:2px;">Copro · Visite médicale · Étalonnage · Extincteurs</div>
+      </div>
+      <div id="echBadge" style="display:none;color:#fff;border-radius:20px;padding:2px 8px;font-size:10px;font-weight:900;margin-right:4px;"></div>
+      <div style="color:var(--t2);font-size:22px;">›</div>
+    </div>
+
   </div>
 </div>
 
@@ -4567,6 +4594,7 @@ body.light #bioSetupCard{background:rgba(99,102,241,.06);border-color:rgba(99,10
   </div>
   <div class="scroll" style="padding:12px 14px 90px;">
     <div id="pointageDate" style="text-align:center;font-size:12px;color:var(--t2);margin-bottom:12px;padding:8px;background:var(--card);border-radius:10px;"></div>
+    <div onclick="openKpiRH('pointage')" style="display:flex;align-items:center;gap:8px;background:rgba(14,116,144,.12);border:1px solid rgba(8,145,178,.4);border-radius:12px;padding:10px 12px;margin-bottom:10px;cursor:pointer;"><span style="font-size:14px;">📊</span><span style="flex:1;font-size:11px;font-weight:800;color:#0891b2;">Statistiques d'absentéisme et de retards</span><span style="color:#0891b2;font-size:16px;">›</span></div>
     <div id="pointageList"></div>
   </div>
 </div>
@@ -9131,6 +9159,7 @@ body.light #bioSetupCard{background:rgba(99,102,241,.06);border-color:rgba(99,10
     <div class="pa-kpi-chip"><div id="paKpiRetard" style="font-size:20px;font-weight:900;color:#c084fc;font-family:'IBM Plex Mono';">0</div><div style="font-size:9px;color:var(--t2);font-weight:700;margin-top:2px;">RETARD</div></div>
   </div>
   <div class="scroll" style="padding:10px 18px 100px;">
+    <div onclick="openKpiRH('presences')" style="display:flex;align-items:center;gap:8px;background:rgba(14,116,144,.12);border:1px solid rgba(8,145,178,.4);border-radius:12px;padding:10px 12px;margin-bottom:10px;cursor:pointer;"><span style="font-size:14px;">📊</span><span style="flex:1;font-size:11px;font-weight:800;color:#0891b2;">Statistiques d'absentéisme et de retards</span><span style="color:#0891b2;font-size:16px;">›</span></div>
     <div id="paList"></div>
     <div id="paEmpty" style="display:none;text-align:center;padding:40px 20px;color:var(--t3);">
       <div style="font-size:44px;margin-bottom:12px;">👥</div>
@@ -11290,6 +11319,88 @@ body.light #bioSetupCard{background:rgba(99,102,241,.06);border-color:rgba(99,10
     <div id="rythDays" style="margin-bottom:12px;"></div>
     <div id="rythList"></div>
     <div style="text-align:center;font-size:10px;color:var(--t3);margin-top:8px;line-height:1.6;">Un outil, six rythmes · touchez une carte pour voir la fiche de préparation</div>
+  </div>
+</div>
+
+<!-- ══ ÉCHÉANCIER RÉGLEMENTAIRE ══ -->
+<div class="pg" id="pgEcheancier">
+  <div class="pg-topbar">
+    <div class="pg-back" onclick="goPage('adminAutorites')" style="font-size:13px;font-weight:700;color:#fb923c;cursor:pointer;">‹ Conformité</div>
+    <div class="pg-title" style="font-size:13px;">📑 Échéancier</div>
+    <button onclick="openEchForm()" style="background:#7c2d12;border:1.5px solid #fb923c;color:#fb923c;font-size:20px;width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:300;">+</button>
+  </div>
+  <div class="scroll" style="padding:14px 16px 90px;">
+    <div id="echSummary" style="display:flex;gap:8px;margin-bottom:12px;"></div>
+    <div id="echFilters" style="display:flex;gap:6px;margin-bottom:12px;"></div>
+    <div id="echList"></div>
+    <div id="echEmpty" style="display:none;text-align:center;padding:36px 20px;color:var(--t2);">
+      <div style="font-size:36px;margin-bottom:10px;">📑</div>
+      <div style="font-size:13px;font-weight:700;">Aucune échéance enregistrée</div>
+      <div style="font-size:11px;margin-top:6px;line-height:1.6;">Appuyez sur <b>+</b> et choisissez un modèle courant (copro, visite médicale, étalonnage, extincteurs, dératisation).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ÉDITION ÉCHÉANCE ══ -->
+<div class="mov" id="echMov" style="display:none;">
+  <div class="msh" style="max-height:92vh;overflow-y:auto;">
+    <div class="mhdl"></div>
+    <div class="mtit" id="echMovTit">Nouvelle échéance</div>
+    <div id="echTplWrap" style="margin-bottom:10px;">
+      <label class="fl">Modèle courant (périodicités suggérées, à ajuster)</label>
+      <select class="fs" id="echTpl" onchange="echApplyTpl()" style="width:100%;"></select>
+    </div>
+    <div style="margin-bottom:10px;">
+      <label class="fl">Intitulé *</label>
+      <input type="text" class="fi" id="echTitre" placeholder="Ex : Visite médicale" style="width:100%;box-sizing:border-box;">
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <div style="flex:1;"><label class="fl">Catégorie</label><select class="fs" id="echCat" style="width:100%;"></select></div>
+      <div style="flex:1;"><label class="fl">Prochaine échéance *</label><input type="date" class="fi" id="echDate" style="width:100%;box-sizing:border-box;"></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <label class="fl">Concerne</label>
+      <select class="fs" id="echEmp" style="width:100%;"></select>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <div style="flex:1;"><label class="fl">Se répète</label>
+        <select class="fs" id="echPer" style="width:100%;">
+          <option value="0">Une seule fois</option><option value="30">Chaque mois</option><option value="90">Chaque trimestre</option>
+          <option value="180">Chaque semestre</option><option value="365">Chaque année</option><option value="730">Tous les 2 ans</option>
+        </select></div>
+      <div style="flex:1;"><label class="fl">Alerte avant</label>
+        <select class="fs" id="echAlerte" style="width:100%;">
+          <option value="7">7 jours</option><option value="15">15 jours</option><option value="30">30 jours</option><option value="60">60 jours</option>
+        </select></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <label class="fl">Responsable</label>
+      <input type="text" class="fi" id="echResp" placeholder="Ex : Prestataire, RH, moi" style="width:100%;box-sizing:border-box;">
+    </div>
+    <div style="margin-bottom:14px;">
+      <label class="fl">Note</label>
+      <textarea class="fi" id="echNote" rows="2" style="width:100%;box-sizing:border-box;resize:vertical;"></textarea>
+    </div>
+    <button class="mb" onclick="saveEch()">💾 Enregistrer</button>
+    <button class="mb sec" onclick="closeM('echMov')">Annuler</button>
+  </div>
+</div>
+
+<!-- ══ KPI RH : ABSENTÉISME & RETARDS ══ -->
+<div class="pg" id="pgKpiRH">
+  <div class="pg-topbar">
+    <div class="pg-back" id="rhBackLbl" onclick="backKpiRH()" style="font-size:13px;font-weight:700;color:#0891b2;cursor:pointer;">‹ RH</div>
+    <div class="pg-title" style="font-size:13px;">📊 Absentéisme &amp; Retards</div>
+    <div style="width:34px;"></div>
+  </div>
+  <div class="scroll" style="padding:14px 16px 90px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <button onclick="rhNav(-1)" style="width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid rgba(255,255,255,.12);color:var(--t1);font-size:18px;cursor:pointer;">‹</button>
+      <div id="rhMonth" style="font-size:14px;font-weight:900;color:var(--t1);font-family:'Syne';"></div>
+      <button onclick="rhNav(1)" style="width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid rgba(255,255,255,.12);color:var(--t1);font-size:18px;cursor:pointer;">›</button>
+    </div>
+    <div id="rhSrc" style="display:flex;gap:6px;margin-bottom:12px;"></div>
+    <div id="rhBody"></div>
   </div>
 </div>
 
@@ -13948,7 +14059,7 @@ function goPage(p){
     x.style.animation='none';
   });
   document.querySelectorAll('.bi').forEach(x=>x.classList.remove('on'));
-  const map={home:'pgHome',taches:'pgTaches',terrain:'pgTerrain',commercial:'pgCommercial',admin:'pgAdmin',dlc:'pgDlc',chiffres:'pgChiffres',equipe:'pgEquipe',vigilance:'pgVigilance',planning:'pgPlanning',hygiene:'pgHygiene',reunion:'pgReunion',pointage:'pgPointage',conge:'pgConge',retenus:'pgRetenus',pgAcompte:'pgAcompte',pgAvance:'pgAvance',pgAchat:'pgAchat',listepersonnel:'pgListePersonnel',avancees:'pgAvancees',excellence:'pgExcellence',pareto:'pgPareto',pdca:'pgPdca',eisenhower:'pgEisenhower',contraintes:'pgContraintes',lean:'pgLean',sixsigma:'pgSixsigma',kaizen:'pgKaizen',cinqs:'pgCinqs',crapaud:'pgCrapaud',deepwork:'pgDeepwork',methode135:'pgMethode135',timeblocking:'pgTimeblocking',documents:'pgDocuments',coswinGlpi:'pgCoswinGlpi',resume:'pgResume',archiveResume:'pgArchiveResume',archiveDetail:'pgArchiveDetail',dashboard:'pgDashboard',checklist:'pgChecklist',stats:'pgStats',messagerie:'pgMessagerie',pilotage:'pgPilotage',catalogue:'pgCatalogue',oncCatalogue:'pgOncCatalogue',prixApplication:'pgPrixApplication',vsd:'pgVsd',oncFleg:'pgOncFleg',oncPoissonnerie:'pgOncPoissonnerie',digitale:'pgDigitale',previsions:'pgPrevisions',saisonnalite:'pgSaisonnalite',saisondetail:'pgSaisonDetail',tendances:'pgTendances',optimisation:'pgOptimisation',demarque:'pgDemarque',veille:'pgVeille',auditRayon:'pgAuditRayon',objectifsKpi:'pgObjectifsKpi',ruptures:'pgRuptures',nonConformites:'pgNonConformites',compteRenduFournisseur:'pgCompteRenduFournisseur',gestionStock:'pgGestionStock',majPlano:'pgMajPlano',instancesSAV:'pgInstancesSAV',savCategorie:'pgSavCategorie',shrinkage:'pgShrinkage',locationTracking:'pgLocationTracking',fefo:'pgFefo',stockLourd:'pgStockLourd',pomodoro:'pgPomodoro',methode333:'pgMethode333',regle2min:'pgRegle2min',batching:'pgBatching',methodeABCDE:'pgMethodeABCDE',methodeMoscow:'pgMethodeMoscow',warren525:'pgWarren525',picklejar:'pgPicklejar',kanban:'pgKanban',gtd:'pgGtd',listeNonFaire:'pgListeNonFaire',regle5sec:'pgRegle5sec',visualisationConseq:'pgVisualisationConseq',partenaire:'pgPartenaire',gestiontemps:'pgGestionTemps',loistemps:'pgLoisTemps',visiteDR:'pgVisiteDR',reunionRegionale:'pgReunionRegionale',arrivageDepot:'pgArrivageDepot',collecteDechets:'pgCollecteDechets',chaineFroid:'pgChaineFroid',anomaliesQte:'pgAnomaliesQte',anomaliesPoissonnerie:'pgAnomaliesPoissonnerie',anomaliesFLEG:'pgAnomaliesFLEG',factureSteg:'pgFactureSteg',visiteAudit:'pgVisiteAudit',adminRH:'pgAdminRH',pointsRH:'pgPointsRH',noteService:'pgNoteService',sanctions:'pgSanctions',congesGlobal:'pgCongesGlobal',suiviFormations:'pgSuiviFormations',adminControle:'pgAdminControle',adminAutorites:'pgAdminAutorites',visiteAutorites:'pgVisiteAutorites',contrats:'pgContrats',demandeAvoir:'pgDemandeAvoir',scorePerf:'pgScorePerf',comparatif:'pgComparatif',equipeLive:'pgEquipeLive',decisions:'pgDecisions',tauxService:'pgTauxService',tauxSecteur:'pgTauxSecteur',offresCommerciales:'pgOffresCommerciales',calendPromo:'pgCalendPromo',ocRayon:'pgOcRayon',ocDetail:'pgOcDetail',planTg:'pgPlanTg',historique:'pgHistorique',rapportHebdo:'pgRapportHebdo',suiviBL:'pgSuiviBL',timeline:'pgTimeline',actions:'pgActions',ca:'pgCA',presences:'pgPresences',ronde:'pgRonde',j1:'pgJ1',rapport:'pgRapport',reclamations:'pgReclamations',pertesHub:'pgPertesHub',alertesCentre:'pgAlertesCentre',ticketMoyen:'pgTicketMoyen',comptage:'pgComptage',fac:'pgFAC',notesGlobales:'pgNotesGlobales',notesVocales:'pgVoiceNotes',planAction:'pgPlanAction',planActionStats:'pgPlanActionStats',sigJourn:'pgSigJourn',reglesReunion:'pgReglesReunion',merchClient:'pgMerchClient',merchClient3:'pgMerchClient3',semaineType:'pgSemaineType',leaderTruths:'pgLeaderTruths',notesHistorique:'pgNotesHistorique',rythmeReunions:'pgRythmeReunions'};
+  const map={home:'pgHome',taches:'pgTaches',terrain:'pgTerrain',commercial:'pgCommercial',admin:'pgAdmin',dlc:'pgDlc',chiffres:'pgChiffres',equipe:'pgEquipe',vigilance:'pgVigilance',planning:'pgPlanning',hygiene:'pgHygiene',reunion:'pgReunion',pointage:'pgPointage',conge:'pgConge',retenus:'pgRetenus',pgAcompte:'pgAcompte',pgAvance:'pgAvance',pgAchat:'pgAchat',listepersonnel:'pgListePersonnel',avancees:'pgAvancees',excellence:'pgExcellence',pareto:'pgPareto',pdca:'pgPdca',eisenhower:'pgEisenhower',contraintes:'pgContraintes',lean:'pgLean',sixsigma:'pgSixsigma',kaizen:'pgKaizen',cinqs:'pgCinqs',crapaud:'pgCrapaud',deepwork:'pgDeepwork',methode135:'pgMethode135',timeblocking:'pgTimeblocking',documents:'pgDocuments',coswinGlpi:'pgCoswinGlpi',resume:'pgResume',archiveResume:'pgArchiveResume',archiveDetail:'pgArchiveDetail',dashboard:'pgDashboard',checklist:'pgChecklist',stats:'pgStats',messagerie:'pgMessagerie',pilotage:'pgPilotage',catalogue:'pgCatalogue',oncCatalogue:'pgOncCatalogue',prixApplication:'pgPrixApplication',vsd:'pgVsd',oncFleg:'pgOncFleg',oncPoissonnerie:'pgOncPoissonnerie',digitale:'pgDigitale',previsions:'pgPrevisions',saisonnalite:'pgSaisonnalite',saisondetail:'pgSaisonDetail',tendances:'pgTendances',optimisation:'pgOptimisation',demarque:'pgDemarque',veille:'pgVeille',auditRayon:'pgAuditRayon',objectifsKpi:'pgObjectifsKpi',ruptures:'pgRuptures',nonConformites:'pgNonConformites',compteRenduFournisseur:'pgCompteRenduFournisseur',gestionStock:'pgGestionStock',majPlano:'pgMajPlano',instancesSAV:'pgInstancesSAV',savCategorie:'pgSavCategorie',shrinkage:'pgShrinkage',locationTracking:'pgLocationTracking',fefo:'pgFefo',stockLourd:'pgStockLourd',pomodoro:'pgPomodoro',methode333:'pgMethode333',regle2min:'pgRegle2min',batching:'pgBatching',methodeABCDE:'pgMethodeABCDE',methodeMoscow:'pgMethodeMoscow',warren525:'pgWarren525',picklejar:'pgPicklejar',kanban:'pgKanban',gtd:'pgGtd',listeNonFaire:'pgListeNonFaire',regle5sec:'pgRegle5sec',visualisationConseq:'pgVisualisationConseq',partenaire:'pgPartenaire',gestiontemps:'pgGestionTemps',loistemps:'pgLoisTemps',visiteDR:'pgVisiteDR',reunionRegionale:'pgReunionRegionale',arrivageDepot:'pgArrivageDepot',collecteDechets:'pgCollecteDechets',chaineFroid:'pgChaineFroid',anomaliesQte:'pgAnomaliesQte',anomaliesPoissonnerie:'pgAnomaliesPoissonnerie',anomaliesFLEG:'pgAnomaliesFLEG',factureSteg:'pgFactureSteg',visiteAudit:'pgVisiteAudit',adminRH:'pgAdminRH',pointsRH:'pgPointsRH',noteService:'pgNoteService',sanctions:'pgSanctions',congesGlobal:'pgCongesGlobal',suiviFormations:'pgSuiviFormations',adminControle:'pgAdminControle',adminAutorites:'pgAdminAutorites',visiteAutorites:'pgVisiteAutorites',contrats:'pgContrats',demandeAvoir:'pgDemandeAvoir',scorePerf:'pgScorePerf',comparatif:'pgComparatif',equipeLive:'pgEquipeLive',decisions:'pgDecisions',tauxService:'pgTauxService',tauxSecteur:'pgTauxSecteur',offresCommerciales:'pgOffresCommerciales',calendPromo:'pgCalendPromo',ocRayon:'pgOcRayon',ocDetail:'pgOcDetail',planTg:'pgPlanTg',historique:'pgHistorique',rapportHebdo:'pgRapportHebdo',suiviBL:'pgSuiviBL',timeline:'pgTimeline',actions:'pgActions',ca:'pgCA',presences:'pgPresences',ronde:'pgRonde',j1:'pgJ1',rapport:'pgRapport',reclamations:'pgReclamations',pertesHub:'pgPertesHub',alertesCentre:'pgAlertesCentre',ticketMoyen:'pgTicketMoyen',comptage:'pgComptage',fac:'pgFAC',notesGlobales:'pgNotesGlobales',notesVocales:'pgVoiceNotes',planAction:'pgPlanAction',planActionStats:'pgPlanActionStats',sigJourn:'pgSigJourn',reglesReunion:'pgReglesReunion',merchClient:'pgMerchClient',merchClient3:'pgMerchClient3',semaineType:'pgSemaineType',leaderTruths:'pgLeaderTruths',notesHistorique:'pgNotesHistorique',rythmeReunions:'pgRythmeReunions',echeancier:'pgEcheancier',kpiRH:'pgKpiRH'};
   const nav={home:'navHome',taches:'navTaches',commercial:'navTaches',admin:'navTaches',dlc:'navDlc',chiffres:'navChiffres',equipe:'navTaches',vigilance:'navTaches',planning:'navTaches',hygiene:'navTaches',reunion:'navTaches',pointage:'navTaches',conge:'navTaches',retenus:'navTaches',pgAcompte:'navTaches',pgAvance:'navTaches',pgAchat:'navTaches',listepersonnel:'navTaches',avancees:'navTaches',excellence:'navHome',pareto:'navHome',pdca:'navHome',eisenhower:'navHome',contraintes:'navHome',lean:'navHome',sixsigma:'navHome',kaizen:'navHome',cinqs:'navHome',crapaud:'navHome',deepwork:'navHome',methode135:'navHome',timeblocking:'navHome',documents:'navHome',resume:'navHome',planAction:'navHome',planActionStats:'navHome',pilotage:'navTaches',catalogue:'navTaches',previsions:'navTaches',saisonnalite:'navTaches',saisondetail:'navTaches',tendances:'navTaches',optimisation:'navTaches',demarque:'navTaches',veille:'navTaches',timeline:'navDirecteur',actions:'navDirecteur',ca:'navDirecteur',presences:'navDirecteur',ronde:'navDirecteur',j1:'navDirecteur',rapport:'navDirecteur',scorePerf:'navDirecteur',comparatif:'navDirecteur',equipeLive:'navDirecteur',decisions:'navDirecteur'};
   if(map[p]){
     var activePg=document.getElementById(map[p]);
@@ -13963,7 +14074,7 @@ function goPage(p){
   const fab=document.getElementById('fab-main')||document.querySelector('.fab-main');
   if(fab)fab.style.display=(p==='home'||p==='taches'||p==='commercial')?'block':'none';
   var bnav=document.querySelector('.bnav');
-  var equipePages=['equipe','vigilance','planning','hygiene','reunion','pointage','conge','retenus','pgAcompte','pgAvance','pgAchat','listepersonnel','avancees','optimisation','auditRayon','objectifsKpi','ruptures','nonConformites','compteRenduFournisseur','excellence','pareto','pdca','eisenhower','contraintes','lean','sixsigma','kaizen','cinqs','crapaud','deepwork','methode135','timeblocking','documents','resume','archiveResume','archiveDetail','pilotage','catalogue','oncCatalogue','prixApplication','vsd','oncFleg','oncPoissonnerie','digitale','previsions','saisonnalite','saisondetail','tendances','demarque','veille','admin','adminRH','pointsRH','noteService','sanctions','congesGlobal','suiviFormations','adminControle','adminAutorites','contrats','demandeAvoir','dashboard','checklist','stats','messagerie','gestionStock','majPlano','instancesSAV','savCategorie','shrinkage','locationTracking','fefo','stockLourd','pomodoro','methode333','regle2min','batching','methodeABCDE','methodeMoscow','warren525','picklejar','kanban','gtd','listeNonFaire','regle5sec','visualisationConseq','partenaire','gestiontemps','loistemps','visiteDR','reunionRegionale','anomaliesQte','anomaliesPoissonnerie','anomaliesFLEG','visiteAudit','visiteAutorites','tauxService','tauxSecteur','offresCommerciales','ocRayon','ocDetail','planTg','reclamations','pertesHub','alertesCentre','ticketMoyen','comptage','fac','notesGlobales','planAction','planActionStats','actions','arrivageDepot','ca','calendPromo','chaineFroid','collecteDechets','comparatif','coswinGlpi','decisions','equipeLive','factureSteg','historique','j1','presences','rapport','rapportHebdo','ronde','scorePerf','suiviBL','timeline','notesVocales','sigJourn','reglesReunion','merchClient','merchClient3','semaineType','leaderTruths','notesHistorique','rythmeReunions'];
+  var equipePages=['equipe','vigilance','planning','hygiene','reunion','pointage','conge','retenus','pgAcompte','pgAvance','pgAchat','listepersonnel','avancees','optimisation','auditRayon','objectifsKpi','ruptures','nonConformites','compteRenduFournisseur','excellence','pareto','pdca','eisenhower','contraintes','lean','sixsigma','kaizen','cinqs','crapaud','deepwork','methode135','timeblocking','documents','resume','archiveResume','archiveDetail','pilotage','catalogue','oncCatalogue','prixApplication','vsd','oncFleg','oncPoissonnerie','digitale','previsions','saisonnalite','saisondetail','tendances','demarque','veille','admin','adminRH','pointsRH','noteService','sanctions','congesGlobal','suiviFormations','adminControle','adminAutorites','contrats','demandeAvoir','dashboard','checklist','stats','messagerie','gestionStock','majPlano','instancesSAV','savCategorie','shrinkage','locationTracking','fefo','stockLourd','pomodoro','methode333','regle2min','batching','methodeABCDE','methodeMoscow','warren525','picklejar','kanban','gtd','listeNonFaire','regle5sec','visualisationConseq','partenaire','gestiontemps','loistemps','visiteDR','reunionRegionale','anomaliesQte','anomaliesPoissonnerie','anomaliesFLEG','visiteAudit','visiteAutorites','tauxService','tauxSecteur','offresCommerciales','ocRayon','ocDetail','planTg','reclamations','pertesHub','alertesCentre','ticketMoyen','comptage','fac','notesGlobales','planAction','planActionStats','actions','arrivageDepot','ca','calendPromo','chaineFroid','collecteDechets','comparatif','coswinGlpi','decisions','equipeLive','factureSteg','historique','j1','presences','rapport','rapportHebdo','ronde','scorePerf','suiviBL','timeline','notesVocales','sigJourn','reglesReunion','merchClient','merchClient3','semaineType','leaderTruths','notesHistorique','rythmeReunions','echeancier','kpiRH'];
   if(bnav)bnav.style.display=equipePages.includes(p)?'none':'flex';
   if(p==='home'){renderHome();updateHomeSLBadge();setTimeout(renderHomeSummary,100);}
     updateHomeAlerts();
@@ -13992,6 +14103,9 @@ function goPage(p){
   if(p==='semaineType')setTimeout(function(){renderSemaineType();},80);
   if(p==='notesHistorique')setTimeout(function(){renderNotesHistorique();},80);
   if(p==='rythmeReunions')setTimeout(function(){renderRythme();},80);
+  if(p==='echeancier')setTimeout(function(){renderEcheancier();},80);
+  if(p==='kpiRH')setTimeout(function(){renderKpiRH();},80);
+  if(p==='adminAutorites')setTimeout(function(){updateEchBadge();},80);
   if(p==='planActionStats')setTimeout(function(){renderPlanActionStats();},80);
   if(p==='excellence')setTimeout(function(){if(typeof paUpdateHomeBadge==='function')paUpdateHomeBadge();},80);
 
@@ -14757,6 +14871,17 @@ function renderMorningDash(){
       _rp.style.display='inline-flex';
       _rp.style.background=_rc+'22';_rp.style.border='1px solid '+_rc+'66';
       _rp.innerHTML='<span style="font-size:11px;font-weight:800;color:'+_rc+';">'+_rt+'</span>';
+    }catch(e){}
+  }
+  if(el('mdEchPill')){
+    try{
+      var _ec=echCounts(),_ep=el('mdEchPill');
+      if(_ec.late||_ec.soon){
+        var _ex=_ec.late?'#ef4444':'#f59e0b';
+        var _et=_ec.late?('🔴 '+_ec.late+' échéance'+(_ec.late>1?'s':'')+' dépassée'+(_ec.late>1?'s':'')):('🟠 '+_ec.soon+' échéance'+(_ec.soon>1?'s':'')+' proche'+(_ec.soon>1?'s':''));
+        _ep.style.display='inline-flex';_ep.style.background=_ex+'22';_ep.style.border='1px solid '+_ex+'66';
+        _ep.innerHTML='<span style="font-size:11px;font-weight:800;color:'+_ex+';">'+_et+'</span>';
+      }else{_ep.style.display='none';}
     }catch(e){}
   }
   if(el('mdTime')) el('mdTime').textContent = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
@@ -18255,13 +18380,13 @@ function exportRapportComplet(){
       '<div class="section-title">👥 Équipe</div>'+
       '<div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);gap:10px;">'+
         '<div class="kpi"><div class="kpi-val blue">'+empList.length+'</div><div class="kpi-lbl">Effectif total</div></div>'+
-        '<div class="kpi"><div class="kpi-val green">'+(empList.filter(function(e){var p=JSON.parse(localStorage.getItem(SK+'_pointage')||'{}');return p[todayKey]&&p[todayKey][e.id]==='P';}).length||'—')+'</div><div class="kpi-lbl">Présents aujourd\'hui</div></div>'+
+        '<div class="kpi"><div class="kpi-val green">'+(function(){var t=rhTodayList();return t.rows.length?t.rows.filter(function(r){return r.st==='present';}).length:'—';})()+'</div><div class="kpi-lbl">Présents aujourd\'hui</div></div>'+
       '</div>'+
     '</div>';
 
     // ── HYGIÈNE QUOTIDIEN ──
-    var hygItems=getHygieneItems?getHygieneItems():[];
-    var hygChecks=((loadEQ?loadEQ():{}).hygiene||{})[todayKey]||{};
+    var hygItems=getHygieneItems();
+    var hygChecks=getHygieneChecks();
     var hygDone=hygItems.filter(function(_,i){return hygChecks[i];}).length;
     var hygPct=hygItems.length?Math.round(hygDone/hygItems.length*100):0;
     var secHyg='<div class="section">'+
@@ -18278,8 +18403,8 @@ function exportRapportComplet(){
     '</div>';
 
     // ── JOURNÉE HYGIÈNE ──
-    var hygJItemsR=getHygJItems?getHygJItems():[];
-    var hygJChecksR=((loadEQ?loadEQ():{}).hygJ||{})[todayKey]||{};
+    var hygJItemsR=getHygJItems();
+    var hygJChecksR=getHygJChecks();
     var hygJDone=hygJItemsR.filter(function(_,i){return hygJChecksR[i];}).length;
     var hygJPct=hygJItemsR.length?Math.round(hygJDone/hygJItemsR.length*100):0;
     var secHygJ='<div class="section" style="border-left:4px solid #059669;">'+
@@ -18294,26 +18419,26 @@ function exportRapportComplet(){
       '</tbody></table>':'<div style="text-align:center;padding:12px;color:#94a3b8;">Aucun point</div>')+
     '</div>';
 
+    if(tn().getDay()!==2&&!hygJDone)secHygJ='';
+
     // ── POINTAGE ──
-    var ptgData=JSON.parse(localStorage.getItem(SK+'_pointage')||'{}');
-    var ptgToday=ptgData[todayKey]||{};
-    var presents=empList.filter(function(e){return ptgToday[e.id]==='P';}).length;
-    var absents=empList.filter(function(e){return ptgToday[e.id]==='A';}).length;
-    var retards=empList.filter(function(e){return ptgToday[e.id]==='R';}).length;
+    var ptgRows=rhTodayList().rows;
+    var presents=ptgRows.filter(function(r){return r.st==='present';}).length;
+    var absents=ptgRows.filter(function(r){return r.st==='absent';}).length;
+    var retards=ptgRows.filter(function(r){return r.st==='retard';}).length;
     var secPointage='<div class="section">'+
       '<div class="section-title">🕐 Pointage du Jour</div>'+
       '<div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);gap:10px;">'+
-        '<div class="kpi"><div class="kpi-val blue">'+empList.length+'</div><div class="kpi-lbl">Effectif</div></div>'+
+        '<div class="kpi"><div class="kpi-val blue">'+(ptgRows.length||empList.length)+'</div><div class="kpi-lbl">Effectif</div></div>'+
         '<div class="kpi"><div class="kpi-val green">'+presents+'</div><div class="kpi-lbl">✅ Présents</div></div>'+
         '<div class="kpi"><div class="kpi-val red">'+absents+'</div><div class="kpi-lbl">❌ Absents</div></div>'+
         '<div class="kpi"><div class="kpi-val orange">'+retards+'</div><div class="kpi-lbl">⏰ Retards</div></div>'+
       '</div>'+
-      (empList.length?'<table class="table" style="margin-top:12px;"><thead><tr><th>Employé</th><th>Statut</th></tr></thead><tbody>'+
-        empList.map(function(e){
-          var st=ptgToday[e.id]||'—';
-          var pill=st==='P'?'pill-green':st==='A'?'pill-red':st==='R'?'pill-orange':'pill-gray';
-          var lbl=st==='P'?'✅ Présent':st==='A'?'❌ Absent':st==='R'?'⏰ Retard':'—';
-          return '<tr><td>'+(e.name||'?')+'</td><td><span class="pill '+pill+'">'+lbl+'</span></td></tr>';
+      (ptgRows.length?'<table class="table" style="margin-top:12px;"><thead><tr><th>Employé</th><th>Statut</th></tr></thead><tbody>'+
+        ptgRows.map(function(r){
+          var pill=r.st==='present'?'pill-green':r.st==='absent'?'pill-red':r.st==='retard'?'pill-orange':'pill-gray';
+          var lbl=r.st==='present'?'✅ Présent':r.st==='absent'?'❌ Absent':r.st==='retard'?'⏰ Retard':r.st==='conge'?'🏖️ Congé':r.st==='mp'?'⛔ Mise à pied':'—';
+          return '<tr><td>'+(r.name||'?')+'</td><td><span class="pill '+pill+'">'+lbl+'</span></td></tr>';
         }).join('')+
       '</tbody></table>':'')+'</div>';
 
@@ -29330,6 +29455,353 @@ function renderSemaineType(){
     c.innerHTML='<div style="text-align:center;padding:24px;color:#fca5a5;font-size:11px;">⚠️ Erreur d\'affichage — <span onclick="localStorage.removeItem(\''+SEM_KEY+'\');renderSemaineType();" style="text-decoration:underline;cursor:pointer;color:#a5b4fc;">réinitialiser cette page</span></div>';
   }
 }
+// ══ KPI RH : ABSENTÉISME & RETARDS ══
+var RH_SRC_KEY=SK+'_rh_src';
+var _rhYm=null,_rhFrom='adminRH',_rhSrcSess=null;
+var RH_MONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+function rhEmpStart(id){
+  var m=/^emp(\d{10,})$/.exec(String(id));
+  return m?rythFmt(new Date(parseInt(m[1],10))):null;
+}
+function rhEmps(src){
+  if(src==='pt'){
+    var l=[];try{l=JSON.parse(localStorage.getItem(SK+'_emp')||'[]');}catch(e){}
+    return l.map(function(e,i){return {id:String(i),name:e.name||('#'+(i+1)),poste:e.role||'',start:null};});
+  }
+  var p=[];try{p=paLoadEmps();}catch(e){}
+  return p.map(function(e){return {id:e.id,name:e.name,poste:e.poste||'',start:rhEmpStart(e.id)};});
+}
+function rhScan(src){
+  var out={},k,i;
+  if(src==='pt'){
+    var pre=SK+'_empst_';
+    for(i=0;i<localStorage.length;i++){
+      k=localStorage.key(i);
+      if(!k||k.indexOf(pre)!==0)continue;
+      var d=k.slice(pre.length);
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(d))continue;
+      try{
+        var o=JSON.parse(localStorage.getItem(k)||'{}'),m={};
+        Object.keys(o).forEach(function(ix){m[ix]=(o[ix]==='miseapied'?'mp':o[ix]);});
+        out[d]=m;
+      }catch(e){}
+    }
+    return out;
+  }
+  var pre2=PA_STATUS_KEY;
+  for(i=0;i<localStorage.length;i++){
+    k=localStorage.key(i);
+    if(!k||k.indexOf(pre2)!==0)continue;
+    var rest=k.slice(pre2.length),d2=rest.slice(0,10),emp=rest.slice(11);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d2)||!emp)continue;
+    (out[d2]=out[d2]||{})[emp]=localStorage.getItem(k);
+  }
+  return out;
+}
+function rhMonthStats(ym,scan,emps){
+  var r={ym:ym,days:0,tot:{present:0,absent:0,retard:0,conge:0,mp:0},perEmp:{},byDow:[0,0,0,0,0,0,0]};
+  emps.forEach(function(e){r.perEmp[e.id]={id:e.id,name:e.name,poste:e.poste,present:0,absent:0,retard:0,conge:0,mp:0};});
+  Object.keys(scan).filter(function(d){return d.indexOf(ym)===0;}).sort().forEach(function(d){
+    r.days++;
+    emps.forEach(function(e){
+      var st=scan[d][e.id];
+      if(!st){if(e.start&&d<e.start)return;st='present';}
+      if(r.tot[st]===undefined)return;
+      r.tot[st]++;r.perEmp[e.id][st]++;
+      if(st==='absent')r.byDow[new Date(d+'T12:00:00').getDay()]++;
+    });
+  });
+  var t=r.tot,base=t.present+t.absent+t.retard;
+  r.base=base;r.absRate=base?t.absent*100/base:null;r.retRate=base?t.retard*100/base:null;
+  return r;
+}
+function rhPct(v){return v===null||v===undefined?'—':v.toFixed(1).replace('.',',')+'%';}
+function rhShiftYm(ym,d){
+  var y=parseInt(ym.slice(0,4),10),m=parseInt(ym.slice(5,7),10)-1+d;
+  y+=Math.floor(m/12);m=((m%12)+12)%12;
+  return y+'-'+String(m+1).padStart(2,'0');
+}
+function rhNav(d){
+  var cur=tstr().slice(0,7),n=rhShiftYm(_rhYm||cur,d);
+  if(n>cur)return;
+  _rhYm=n;renderKpiRH();
+}
+function rhPickSrc(ym){
+  var n={pa:0,pt:0};
+  ['pa','pt'].forEach(function(s){n[s]=Object.keys(rhScan(s)).filter(function(d){return d.indexOf(ym)===0;}).length;});
+  var pref=null;try{pref=localStorage.getItem(RH_SRC_KEY);}catch(e){}
+  var src=_rhSrcSess||((pref==='pa'||pref==='pt')?pref:(n.pt>n.pa?'pt':'pa'));
+  return {src:src,n:n};
+}
+function rhSetSrc(s){_rhSrcSess=s;try{localStorage.setItem(RH_SRC_KEY,s);}catch(e){}renderKpiRH();}
+function openKpiRH(from){
+  _rhFrom=from||'adminRH';
+  _rhSrcSess=(from==='presences')?'pa':((from==='pointage')?'pt':null);
+  goPage('kpiRH');
+}
+function backKpiRH(){var b=_rhFrom||'adminRH';_rhFrom='adminRH';goPage(b);}
+function renderKpiRH(){
+  var host=document.getElementById('rhBody');if(!host)return;
+  try{
+    var lb=document.getElementById('rhBackLbl');
+    if(lb)lb.textContent={presences:'‹ Présences',pointage:'‹ Pointage'}[_rhFrom]||'‹ RH';
+    var ym=_rhYm||(_rhYm=tstr().slice(0,7));
+    var hm=document.getElementById('rhMonth');
+    if(hm)hm.textContent=RH_MONTHS[parseInt(ym.slice(5,7),10)-1]+' '+ym.slice(0,4);
+    var pk=rhPickSrc(ym),src=pk.src;
+    var sc=document.getElementById('rhSrc');
+    if(sc){
+      sc.innerHTML=[['pa','Présences'],['pt','Pointage']].map(function(x){
+        var on=src===x[0];
+        return '<button onclick="rhSetSrc(\''+x[0]+'\')" style="flex:1;padding:8px 4px;border-radius:10px;font-size:11px;font-weight:'+(on?'800':'700')+';cursor:pointer;border:1.5px solid '+(on?'#0891b2':'rgba(255,255,255,.12)')+';background:'+(on?'rgba(8,145,178,.15)':'transparent')+';color:'+(on?'#0891b2':'var(--t2)')+';">'+x[1]+' · '+pk.n[x[0]]+' j</button>';
+      }).join('');
+    }
+    var scan=rhScan(src),emps=rhEmps(src);
+    var cur=rhMonthStats(ym,scan,emps),prev=rhMonthStats(rhShiftYm(ym,-1),scan,emps);
+    if(!cur.days){
+      host.innerHTML='<div style="text-align:center;padding:40px 20px;color:var(--t2);"><div style="font-size:36px;margin-bottom:10px;">📊</div><div style="font-size:13px;font-weight:700;">Aucun jour enregistré ce mois-ci</div><div style="font-size:11px;margin-top:6px;line-height:1.6;">Les statistiques se calculent à partir des statuts saisis dans '+(src==='pt'?'Pointage':'Présences & Absences')+'.'+((src==='pa'?pk.n.pt:pk.n.pa)?' Essayez l\'autre source ci-dessus.':'')+'</div></div>';
+      return;
+    }
+    var t=cur.tot;
+    var trend='<span style="color:var(--t3);">pas de mois précédent</span>';
+    if(cur.absRate!==null&&prev.absRate!==null){
+      var dl=cur.absRate-prev.absRate;
+      trend=Math.abs(dl)<0.05?'<span style="color:var(--t2);">= stable</span>'
+        :(dl>0?'<span style="color:#ef4444;">▲ +'+dl.toFixed(1).replace('.',',')+' pt</span>':'<span style="color:#22c55e;">▼ '+dl.toFixed(1).replace('.',',').replace('-','−')+' pt</span>')+' <span style="color:var(--t3);">vs mois préc.</span>';
+    }
+    var tile=function(val,lbl,sub,col){return '<div style="flex:1;min-width:0;background:var(--card);border:1px solid '+col+'55;border-radius:14px;padding:12px 8px;text-align:center;"><div style="font-size:22px;font-weight:900;color:'+col+';font-family:\'IBM Plex Mono\';">'+val+'</div><div style="font-size:9px;font-weight:800;color:var(--t2);margin-top:2px;letter-spacing:.3px;">'+lbl+'</div><div style="font-size:9px;margin-top:4px;">'+sub+'</div></div>';};
+    var html='<div style="display:flex;gap:8px;margin-bottom:8px;">'
+      +tile(rhPct(cur.absRate),'ABSENTÉISME',trend,'#ef4444')
+      +tile(t.retard,'RETARDS','<span style="color:var(--t2);">'+rhPct(cur.retRate)+' des présences</span>','#f59e0b')+'</div>'
+      +'<div style="display:flex;gap:8px;margin-bottom:12px;">'
+      +(src==='pa'?tile(t.conge,'JOURS DE CONGÉ','<span style="color:var(--t3);">hors base de calcul</span>','#3b82f6'):tile(t.mp,'MISES À PIED','<span style="color:var(--t3);">hors base de calcul</span>','#a855f7'))
+      +tile(cur.days,'JOURS SUIVIS','<span style="color:var(--t3);">'+t.absent+' absence'+(t.absent>1?'s':'')+' au total</span>','#0891b2')+'</div>';
+    if(cur.days<10)html+='<div style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:10px;padding:8px 10px;font-size:10px;color:#f59e0b;font-weight:700;margin-bottom:12px;">⚠️ Données partielles : seulement '+cur.days+' jour'+(cur.days>1?'s':'')+' enregistré'+(cur.days>1?'s':'')+' ce mois-ci.</div>';
+    var ser=[];for(var i=5;i>=0;i--){ser.push(rhMonthStats(rhShiftYm(ym,-i),scan,emps));}
+    var mx=Math.max.apply(null,ser.map(function(x){return x.absRate||0;}))||1;
+    html+='<div style="background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px;margin-bottom:12px;">'
+      +'<div style="font-size:10px;font-weight:900;color:var(--t2);letter-spacing:.5px;margin-bottom:10px;">ÉVOLUTION DE L\'ABSENTÉISME · 6 MOIS</div>'
+      +'<div style="display:flex;align-items:flex-end;gap:6px;height:96px;">'
+      +ser.map(function(x){
+        var h=x.absRate===null?0:Math.max(3,Math.round(x.absRate/mx*60)),isCur=x.ym===ym;
+        return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">'
+          +'<div style="font-size:9px;font-weight:800;color:'+(isCur?'var(--t1)':'var(--t3)')+';margin-bottom:3px;">'+(x.absRate===null?'—':x.absRate.toFixed(1).replace('.',','))+'</div>'
+          +'<div style="width:100%;height:'+h+'px;border-radius:5px 5px 0 0;background:'+(x.absRate===null?'transparent':(isCur?'#ef4444':'rgba(239,68,68,.35)'))+';"></div>'
+          +'<div style="font-size:9px;color:var(--t3);margin-top:4px;">'+RH_MONTHS[parseInt(x.ym.slice(5,7),10)-1].slice(0,3)+'</div></div>';
+      }).join('')+'</div></div>';
+    var order=[1,2,3,4,5,6,0],names=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],mxd=Math.max.apply(null,cur.byDow)||1;
+    html+='<div style="background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px;margin-bottom:12px;">'
+      +'<div style="font-size:10px;font-weight:900;color:var(--t2);letter-spacing:.5px;margin-bottom:10px;">ABSENCES PAR JOUR DE LA SEMAINE</div>'
+      +'<div style="display:flex;align-items:flex-end;gap:6px;height:70px;">'
+      +order.map(function(d,ix){
+        var v=cur.byDow[d],h=v?Math.max(4,Math.round(v/mxd*36)):0;
+        return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">'
+          +'<div style="font-size:9px;font-weight:800;color:var(--t2);margin-bottom:3px;">'+v+'</div>'
+          +'<div style="width:100%;height:'+h+'px;border-radius:5px 5px 0 0;background:'+(v&&v===mxd?'#f59e0b':'rgba(245,158,11,.35)')+';"></div>'
+          +'<div style="font-size:9px;color:var(--t3);margin-top:4px;">'+names[ix]+'</div></div>';
+      }).join('')+'</div></div>';
+    var rows=Object.keys(cur.perEmp).map(function(k){return cur.perEmp[k];}).sort(function(a,b){return (b.absent+b.retard)-(a.absent+a.retard)||String(a.name).localeCompare(String(b.name));});
+    html+='<div style="font-size:10px;font-weight:900;color:var(--t2);letter-spacing:.5px;margin:4px 2px 8px;">PAR EMPLOYÉ</div>';
+    if(!rows.length)html+='<div style="text-align:center;padding:20px;color:var(--t2);font-size:12px;">Aucun employé enregistré dans '+(src==='pt'?'Liste Personnel':'Présences')+'</div>';
+    html+=rows.map(function(o){
+      var base=o.present+o.absent+o.retard,rate=base?o.absent*100/base:null;
+      var chip=function(n,l,col){return n?'<span style="font-size:10px;font-weight:800;color:'+col+';background:'+col+'22;border-radius:8px;padding:2px 7px;">'+n+' '+l+'</span>':'';};
+      var chips=chip(o.absent,'abs.','#ef4444')+chip(o.retard,'ret.','#f59e0b')+chip(o.conge,'congé','#3b82f6')+chip(o.mp,'m. à pied','#a855f7');
+      return '<div style="background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:10px;">'
+        +'<div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:800;color:var(--t1);">'+escHtml(o.name)+'</div>'
+        +'<div style="font-size:10px;color:var(--t3);">'+escHtml(o.poste||'—')+'</div>'
+        +'<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">'+(chips||'<span style="font-size:10px;color:#22c55e;font-weight:700;">✅ Aucun écart</span>')+'</div></div>'
+        +'<div style="text-align:right;"><div style="font-size:15px;font-weight:900;color:'+(rate?'#ef4444':'var(--t3)')+';font-family:\'IBM Plex Mono\';">'+rhPct(rate)+'</div><div style="font-size:8px;color:var(--t3);">absentéisme</div></div></div>';
+    }).join('');
+    html+='<div style="font-size:9px;color:var(--t3);line-height:1.6;margin-top:10px;text-align:center;">Base de calcul : présents + retards + absents (congés et mises à pied exclus). Seuls les jours enregistrés sont comptés ; un employé non pointé un jour enregistré compte comme présent.</div>';
+    host.innerHTML=html;
+  }catch(err){
+    host.innerHTML='<div style="text-align:center;padding:24px;color:#fca5a5;font-size:11px;">⚠️ Erreur d\'affichage des statistiques</div>';
+  }
+}
+// Effectif du jour pour le rapport : source (Présences ou Pointage) qui a des statuts aujourd'hui
+function rhTodayList(){
+  var td=tstr(),best=null;
+  ['pa','pt'].forEach(function(src){
+    var day=rhScan(src)[td];
+    if(!day)return;
+    var cnt=Object.keys(day).length;
+    if(!best||cnt>best.cnt)best={cnt:cnt,src:src,rows:rhEmps(src).map(function(e){return {name:e.name,st:day[e.id]||'present'};})};
+  });
+  return best||{src:null,rows:[]};
+}
+// Points et cases cochées d'Hygiène (module réel) pour le rapport journalier
+function getHygieneItems(){return _hygFlatItems.map(function(f){return f.label;});}
+function getHygieneChecks(){var c=(loadHyg().daily||{})[tstr()]||{};return _hygFlatItems.map(function(f){return !!c[f.key];});}
+function getHygJItems(){return _hygMardiFlat.map(function(f){return f.item.label;});}
+function getHygJChecks(){var c=(loadHyg().mardi||{})[tstr()]||{};return _hygMardiFlat.map(function(f){return !!c[f.key];});}
+
+// ══ ÉCHÉANCIER RÉGLEMENTAIRE ══
+var ECH_KEY=SK+'_echeances';
+var ECH_CATS={
+  hygiene:{ico:'🧪',lbl:'Hygiène & Analyses'},sante:{ico:'🩺',lbl:'Santé & Médical'},metro:{ico:'⚖️',lbl:'Métrologie'},
+  securite:{ico:'🧯',lbl:'Sécurité'},nuisibles:{ico:'🐀',lbl:'Nuisibles'},legal:{ico:'📄',lbl:'Contrats & Légal'},autre:{ico:'📌',lbl:'Autre'}
+};
+var ECH_TPL=[
+  {k:'copro',lbl:'🧪 Analyses copro (équipe)',titre:'Analyses copro',cat:'hygiene',per:365,perso:true},
+  {k:'med',lbl:'🩺 Visite médicale',titre:'Visite médicale',cat:'sante',per:365,perso:true},
+  {k:'bal',lbl:'⚖️ Étalonnage des balances',titre:'Étalonnage des balances',cat:'metro',per:365},
+  {k:'therm',lbl:'🌡️ Étalonnage thermomètres / sondes',titre:'Étalonnage des thermomètres',cat:'metro',per:365},
+  {k:'ext',lbl:'🧯 Vérification extincteurs',titre:'Vérification des extincteurs',cat:'securite',per:365},
+  {k:'derat',lbl:'🐀 Dératisation / désinsectisation',titre:'Dératisation / désinsectisation',cat:'nuisibles',per:90}
+];
+var _echFilter='all',_echEditId=null;
+function echLoad(){try{return JSON.parse(localStorage.getItem(ECH_KEY)||'[]');}catch(e){return [];}}
+function echSave(l){try{localStorage.setItem(ECH_KEY,JSON.stringify(l));}catch(e){showT('⚠️','Stockage plein');}}
+function echStatus(e){
+  var left=rythDiff(tstr(),e.date);
+  return {st:left<0?'late':(left<=(e.alerte||30)?'soon':'ok'),left:left};
+}
+function echCounts(){
+  var c={late:0,soon:0,ok:0,total:0};
+  echLoad().forEach(function(e){c[echStatus(e).st]++;c.total++;});
+  return c;
+}
+function echEmpName(e){
+  if(!e.emp)return '';
+  try{var p=paLoadEmps().filter(function(x){return x.id===e.emp;})[0];if(p)return p.name;}catch(err){}
+  return e.empName||'';
+}
+function updateEchBadge(){
+  var b=document.getElementById('echBadge');if(!b)return;
+  var c=echCounts(),n=c.late+c.soon;
+  if(!n){b.style.display='none';return;}
+  b.style.display='block';b.textContent=n;b.style.background=c.late?'#ef4444':'#f59e0b';
+}
+function echSetFilter(f){_echFilter=f;renderEcheancier();}
+function echPerLbl(p){return {0:'une seule fois',30:'chaque mois',90:'chaque trimestre',180:'chaque semestre',365:'chaque année',730:'tous les 2 ans'}[p]||('tous les '+p+' j');}
+function renderEcheancier(){
+  var c=document.getElementById('echList');if(!c)return;
+  try{
+    var all=echLoad().map(function(e){return {e:e,s:echStatus(e)};}).sort(function(a,b){return a.s.left-b.s.left;});
+    var cnt={late:0,soon:0,ok:0};all.forEach(function(x){cnt[x.s.st]++;});
+    var sm=document.getElementById('echSummary');
+    if(sm){
+      var tile=function(n,lbl,col){return '<div style="flex:1;background:var(--card);border:1px solid '+col+'55;border-radius:12px;padding:10px 6px;text-align:center;"><div style="font-size:20px;font-weight:900;color:'+col+';font-family:\'IBM Plex Mono\';">'+n+'</div><div style="font-size:9px;font-weight:800;color:var(--t2);margin-top:2px;">'+lbl+'</div></div>';};
+      sm.innerHTML=tile(cnt.late,'DÉPASSÉES','#ef4444')+tile(cnt.soon,'BIENTÔT','#f59e0b')+tile(cnt.ok,'EN RÈGLE','#22c55e');
+    }
+    var fl=document.getElementById('echFilters');
+    if(fl){
+      var defs=[['all','Tout','#fb923c'],['late','🔴 Dépassées','#ef4444'],['soon','🟠 Bientôt','#f59e0b'],['ok','🟢 En règle','#22c55e']];
+      fl.innerHTML=defs.map(function(d){
+        var on=_echFilter===d[0];
+        return '<button onclick="echSetFilter(\''+d[0]+'\')" style="flex:1;padding:8px 2px;border-radius:10px;font-size:10px;font-weight:'+(on?'800':'700')+';cursor:pointer;border:1.5px solid '+(on?d[2]:'rgba(255,255,255,.12)')+';background:'+(on?'rgba(255,255,255,.08)':'transparent')+';color:'+(on?d[2]:'var(--t2)')+';">'+d[1]+'</button>';
+      }).join('');
+    }
+    var empty=document.getElementById('echEmpty');
+    if(!all.length){c.innerHTML='';if(empty)empty.style.display='block';return;}
+    if(empty)empty.style.display='none';
+    var list=all.filter(function(x){return _echFilter==='all'||x.s.st===_echFilter;});
+    if(!list.length){c.innerHTML='<div style="text-align:center;padding:30px;color:var(--t2);font-size:12px;">Aucune échéance dans cette catégorie</div>';return;}
+    var COL={late:'#ef4444',soon:'#f59e0b',ok:'#22c55e'};
+    c.innerHTML=list.map(function(x){
+      var e=x.e,s=x.s,col=COL[s.st],cat=ECH_CATS[e.cat]||ECH_CATS.autre,nm=echEmpName(e);
+      var lbl=s.st==='late'?('🔴 Dépassée depuis '+Math.abs(s.left)+' j'):(s.left===0?"🟠 Échéance aujourd'hui":((s.st==='soon'?'🟠 ':'🟢 ')+'Dans '+s.left+' j'));
+      return '<div style="background:var(--card);border:1px solid '+col+'44;border-left:4px solid '+col+';border-radius:14px;padding:12px;margin-bottom:8px;">'
+        +'<div style="display:flex;align-items:flex-start;gap:10px;">'
+        +'<div style="font-size:22px;">'+cat.ico+'</div>'
+        +'<div style="flex:1;min-width:0;">'
+        +'<div style="font-size:13px;font-weight:900;color:var(--t1);">'+escHtml(e.titre)+'</div>'
+        +'<div style="font-size:10px;color:var(--t2);margin-top:2px;">'+cat.lbl+(nm?' · 👤 '+escHtml(nm):'')+(e.resp?' · '+escHtml(e.resp):'')+'</div>'
+        +'<div style="font-size:11px;font-weight:800;color:'+col+';margin-top:5px;">'+lbl+'</div>'
+        +'<div style="font-size:10px;color:var(--t3);margin-top:2px;">Échéance : '+_auDateFmt(e.date)+' · '+echPerLbl(e.per||0)+(e.last?' · dernier : '+_auDateFmt(e.last):'')+'</div>'
+        +(e.note?'<div style="font-size:10px;color:var(--t2);margin-top:4px;font-style:italic;white-space:pre-wrap;">📝 '+escHtml(e.note)+'</div>':'')
+        +'</div></div>'
+        +'<div style="display:flex;gap:6px;margin-top:10px;">'
+        +'<button onclick="echRenew(\''+e.id+'\')" style="flex:1;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);color:#22c55e;font-size:11px;font-weight:800;padding:8px;border-radius:10px;cursor:pointer;">✅ Renouvelé</button>'
+        +'<button onclick="openEchForm(\''+e.id+'\')" style="width:40px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;cursor:pointer;font-size:13px;">✏️</button>'
+        +'<button onclick="echDelete(\''+e.id+'\')" style="width:40px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:10px;cursor:pointer;font-size:13px;">🗑️</button>'
+        +'</div></div>';
+    }).join('');
+  }catch(err){
+    c.innerHTML='<div style="text-align:center;padding:24px;color:#fca5a5;font-size:11px;">⚠️ Erreur d\'affichage de l\'échéancier</div>';
+  }
+}
+function echRenew(id){
+  showConfirm('✅ Renouvelé','Marquer cette échéance comme renouvelée aujourd\'hui ?',function(){
+    var l=echLoad(),e=l.filter(function(x){return x.id===id;})[0];if(!e)return;
+    var td=tstr();
+    e.hist=[td].concat(e.hist||[]).slice(0,10);e.last=td;
+    if(e.per>0){e.date=rythAdd(td,e.per);showT('✅','Renouvelé · prochaine : '+_auDateFmt(e.date));}
+    else{l=l.filter(function(x){return x.id!==id;});showT('✅','Échéance terminée');}
+    echSave(l);renderEcheancier();updateEchBadge();
+  });
+}
+function echDelete(id){
+  showConfirm('🗑️ Supprimer','Supprimer cette échéance ?',function(){
+    echSave(echLoad().filter(function(x){return x.id!==id;}));
+    renderEcheancier();updateEchBadge();showT('🗑️','Échéance supprimée');
+  });
+}
+function openEchForm(id){
+  _echEditId=id||null;
+  var e=id?echLoad().filter(function(x){return x.id===id;})[0]:null;
+  var g=function(i){return document.getElementById(i);};
+  g('echCat').innerHTML=Object.keys(ECH_CATS).map(function(k){return '<option value="'+k+'">'+ECH_CATS[k].ico+' '+ECH_CATS[k].lbl+'</option>';}).join('');
+  g('echTpl').innerHTML='<option value="">— Saisie libre —</option>'+ECH_TPL.map(function(t){return '<option value="'+t.k+'">'+t.lbl+'</option>';}).join('');
+  var emps=[];try{emps=paLoadEmps();}catch(err){}
+  var eo='<option value="">🏪 Magasin / général</option>';
+  if(!id&&emps.length)eo+='<option value="__all__">👥 Tous les employés (une échéance chacun)</option>';
+  eo+=emps.map(function(p){return '<option value="'+p.id+'">👤 '+escHtml(p.name)+'</option>';}).join('');
+  g('echEmp').innerHTML=eo;
+  g('echMovTit').textContent=e?'Modifier l\'échéance':'Nouvelle échéance';
+  g('echTplWrap').style.display=e?'none':'block';
+  g('echTpl').value='';
+  g('echTitre').value=e?e.titre:'';
+  g('echCat').value=e?e.cat:'autre';
+  g('echDate').value=e?e.date:tstr();
+  g('echEmp').value=e?(e.emp||''):'';
+  g('echPer').value=String(e?(e.per||0):365);
+  g('echAlerte').value=String(e?(e.alerte||30):30);
+  g('echResp').value=e?(e.resp||''):'';
+  g('echNote').value=e?(e.note||''):'';
+  var m=g('echMov');m.style.display='';m.classList.add('on');
+}
+function echApplyTpl(){
+  var k=document.getElementById('echTpl').value;
+  var t=ECH_TPL.filter(function(x){return x.k===k;})[0];if(!t)return;
+  document.getElementById('echTitre').value=t.titre;
+  document.getElementById('echCat').value=t.cat;
+  document.getElementById('echPer').value=String(t.per);
+  var se=document.getElementById('echEmp');
+  if(t.perso&&se.innerHTML.indexOf('__all__')>-1)se.value='__all__';
+}
+function saveEch(){
+  var v=function(i){return document.getElementById(i).value;};
+  var titre=v('echTitre').trim(),date=v('echDate');
+  if(!titre){showT('⚠️','Intitulé requis');return;}
+  if(!date){showT('⚠️','Date d\'échéance requise');return;}
+  var base={titre:titre,cat:v('echCat')||'autre',date:date,per:parseInt(v('echPer'))||0,alerte:parseInt(v('echAlerte'))||30,resp:v('echResp').trim(),note:v('echNote').trim()};
+  var emp=v('echEmp'),l=echLoad(),emps=[];
+  try{emps=paLoadEmps();}catch(err){}
+  if(_echEditId){
+    var idx=l.findIndex(function(x){return x.id===_echEditId;});
+    if(idx>-1){
+      var o=l[idx];Object.keys(base).forEach(function(k){o[k]=base[k];});
+      var pe=emps.filter(function(p){return p.id===emp;})[0];
+      if(emp&&pe){o.emp=emp;o.empName=pe.name;}else{delete o.emp;delete o.empName;}
+    }
+    showT('✅','Échéance mise à jour');
+  }else if(emp==='__all__'){
+    if(!emps.length){showT('⚠️','Aucun employé dans Présences');return;}
+    emps.forEach(function(p){var o=Object.assign({id:uid(),created:tstr(),emp:p.id,empName:p.name},base);l.push(o);});
+    showT('✅',emps.length+' échéances créées');
+  }else{
+    var o2=Object.assign({id:uid(),created:tstr()},base);
+    var pe2=emps.filter(function(p){return p.id===emp;})[0];
+    if(emp&&pe2){o2.emp=emp;o2.empName=pe2.name;}
+    l.push(o2);
+    showT('✅','Échéance enregistrée');
+  }
+  echSave(l);closeM('echMov');renderEcheancier();updateEchBadge();
+}
+(function(){var m=document.getElementById('echMov');if(m)m.addEventListener('click',function(e){if(e.target===this)closeM('echMov');});})();
+
 // ══ RYTHME DES RÉUNIONS ══
 var RYTH=[
  {n:1,ico:'☀️',titre:'Synchro quotidienne',duree:'15 minutes',freq:1,type:'briefing',
@@ -32378,6 +32850,8 @@ var _GS=[
   {ico:'🧭',bg:'#1c1917',n:'10 Vérités Brutales du Leader',d:'Solitude, échec, feedback, repos — leadership sans filtre',p:'leaderTruths',t:'leadership verite brutale leader solitaire echec feedback conflit repos exemple'},
   {ico:'📖',bg:'#14532d',n:'Historique des Notes',d:'Toutes tes notes personnelles : succès et points à améliorer',p:'notesHistorique',t:'historique notes personnelle succes ameliorer rappel journal pense bete'},
   {ico:'🔁',bg:'#3f6212',n:'Rythme des Réunions',d:'6 rythmes : synchro, tactique, 1-to-1, stratégie, séminaire, vision',p:'rythmeReunions',t:'rythme reunion synchro quotidienne tactique hebdomadaire point individuel bimensuel strategie mensuelle seminaire trimestriel vision annuelle 1to1 cadence'},
+  {ico:'📑',bg:'#9a3412',n:'Échéancier Réglementaire',d:'Copro, visite médicale, étalonnage, extincteurs, dératisation : échéances et alertes',p:'echeancier',t:'echeancier echeance reglementaire renouvellement copro visite medicale etalonnage balance thermometre extincteur deratisation desinsectisation conformite expiration alerte'},
+  {ico:'📊',bg:'#0e7490',n:'Absentéisme & Retards',d:'Taux d absentéisme, retards et congés par mois et par employé',p:'kpiRH',t:'absenteisme retard conge presence pointage taux kpi rh mois employe statistique tendance'},
 ];
 function _gn(s){return(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 function _gh(str,q){if(!q)return str;var ns=_gn(str),nq=_gn(q),i=ns.indexOf(nq);if(i<0)return str;return str.slice(0,i)+'<mark style="background:rgba(59,130,246,.35);color:#93c5fd;border-radius:3px;padding:0 2px;">'+str.slice(i,i+nq.length)+'</mark>'+str.slice(i+nq.length);}
@@ -39051,6 +39525,26 @@ function runAlertesProactives(force) {
     }
   } catch(e){}
 
+  // ══ 9. Échéances réglementaires ══
+  try {
+    var _ech = echLoad().map(function(e){ return {e:e, s:echStatus(e)}; });
+    var _echL = _ech.filter(function(x){ return x.s.st==='late'; });
+    var _echS = _ech.filter(function(x){ return x.s.st==='soon'; });
+    var _echNm = function(a){ return a.slice(0,3).map(function(x){ return x.e.titre+(echEmpName(x.e)?' ('+echEmpName(x.e)+')':''); }).join(', ')+(a.length>3?'…':''); };
+    if(_echL.length){
+      alertes.push({id:'ech_late_'+todayStr, cat:'conformite', priorite:'critique', ico:'📑',
+        titre:_echL.length+' échéance'+(_echL.length>1?'s':'')+' réglementaire'+(_echL.length>1?'s':'')+' dépassée'+(_echL.length>1?'s':''),
+        detail:_echNm(_echL),
+        action:"goPage('echeancier')", actionLabel:'Voir échéancier', ts: now.toISOString()});
+    }
+    if(_echS.length){
+      alertes.push({id:'ech_soon_'+todayStr, cat:'conformite', priorite:'warning', ico:'📑',
+        titre:_echS.length+' échéance'+(_echS.length>1?'s':'')+' à renouveler bientôt',
+        detail:_echNm(_echS),
+        action:"goPage('echeancier')", actionLabel:'Voir échéancier', ts: now.toISOString()});
+    }
+  } catch(e){}
+
   _apCache = alertes;
 
   // ── Mise à jour badge cloche ──
@@ -39118,7 +39612,7 @@ function renderAlertesCentre(alertes) {
   var prioColors = {critique:'#f87171', warning:'#fbbf24', info:'#60a5fa'};
   var prioBg = {critique:'rgba(239,68,68,.1)', warning:'rgba(245,158,11,.08)', info:'rgba(96,165,250,.08)'};
   var prioBorder = {critique:'rgba(239,68,68,.3)', warning:'rgba(245,158,11,.25)', info:'rgba(96,165,250,.2)'};
-  var catLabels = {ca:'📈 CA', dlc:'🧬 DLC', equipe:'👥 Équipe', taches:'📋 Tâches', reclamations:'😤 Réclamations', pertes:'📉 Pertes', operations:'✅ Opérations', stock:'🛒 Stock'};
+  var catLabels = {ca:'📈 CA', dlc:'🧬 DLC', equipe:'👥 Équipe', taches:'📋 Tâches', reclamations:'😤 Réclamations', pertes:'📉 Pertes', operations:'✅ Opérations', stock:'🛒 Stock', conformite:'📑 Conformité'};
 
   var sorted = filtered.slice().sort(function(a,b){ return (prioOrder[a.priorite]||9)-(prioOrder[b.priorite]||9); });
 
